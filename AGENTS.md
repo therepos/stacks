@@ -2,7 +2,7 @@
 
 Stacks is an Android app (`io.github.therepos.stacks`) for running Portainer from a phone: stacks,
 containers, restart, redeploy, logs, what needs attention. It belongs to the same family as Places
-and Dockby (to be renamed Cues, `io.github.therepos.cues`), by therepos. The owner is non-technical and uses a Samsung S25 Ultra on
+and Cues (`io.github.therepos.cues`, formerly Dockby), by therepos. The owner is non-technical and uses a Samsung S25 Ultra on
 Android 16. The repo is public but the app is early.
 
 ## Working with the owner
@@ -81,6 +81,6 @@ Android 16. The repo is public but the app is early.
   the mocks). The Deploy tab is left out until then.
 - Both walkthroughs pass (45 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
   the owner's phone or his Portainer.
-- No release yet. Waiting on the owner: the two signing secrets in this repo (he may reuse Dockby's
-  key) and registering `io.github.therepos.stacks` with that key in his Android Developer Console.
-  After that a push to `main` publishes the first `Stacks.apk`.
+- First release: `v0.1.13`, signed with the Stacks key (its own, not the Cues one; SHA-256 starts `F0:88:A5:3A`).
+  `io.github.therepos.stacks` is registered with that key in the owner's Android Developer Console (in review on
+  28 Dec 2026). The owner has yet to install it on his phone and try it against his Portainer.
