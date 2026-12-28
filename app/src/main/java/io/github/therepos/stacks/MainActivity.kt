@@ -161,6 +161,7 @@ class MainActivity : Activity() {
     }
 
     @Deprecated("Android 12 only; later versions use the back callback registered in onCreate")
+    @android.annotation.SuppressLint("GestureBackNavigation")
     override fun onBackPressed() = back()
 
     override fun onStop() {

@@ -55,7 +55,8 @@ wait_for() {
 }
 # type_into "<field name>" "<text>": empties the field, then types.
 type_into() {
-  tap_on "$1" 1 || return 1
+  local xy
+  if xy=$(python3 ci/ui.py field "$1"); then log "type into '$1' at $xy"; adb shell input tap $xy; sleep 1; else log "could not find the field '$1'"; return 1; fi
   adb shell input keyevent KEYCODE_MOVE_END
   adb shell input keyevent $(printf '67 %.0s' $(seq 1 80))
   adb shell input text "$2"

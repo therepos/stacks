@@ -3,7 +3,9 @@
 
   ui.py dump <name>            save the current UI tree to out/emulator/<name>.xml and list its texts
   ui.py center <needle>        print "x y" for the first node whose text or description contains <needle>
-  ui.py exact <needle>         the same, but the whole text or description must equal <needle>
+  ui.py exact <needle>         the same, but the whole text or description must equal <needle>;
+                               a tappable match (a button) wins over plain text (a page title)
+  ui.py field <name>           print "x y" for the text box with that name
   ui.py edges <name>           print the smallest left and top coordinate in the saved dump <name>
 """
 import os
@@ -62,21 +64,25 @@ def main():
         except (OSError, ValueError):
             print("none none")
         return 0
-    if cmd in ("center", "exact"):
+    if cmd in ("center", "exact", "field"):
+        hits = []
         for n in nodes(data):
             texts = [(n.get("text") or ""), (n.get("content-desc") or "")]
-            label = "|".join(texts)
-            if cmd == "exact":
+            if cmd == "field":
+                hit = "EditText" in (n.get("class") or "") and arg.lower() == texts[1].strip().lower()
+            elif cmd == "exact":
                 hit = arg.lower() in [t.strip().lower() for t in texts]
             else:
-                hit = arg.lower() in label.lower()
-            if hit:
-                m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
-                if m:
-                    x1, y1, x2, y2 = map(int, m.groups())
-                    print((x1 + x2) // 2, (y1 + y2) // 2)
-                    return 0
-        return 1
+                hit = arg.lower() in "|".join(texts).lower()
+            m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", "")) if hit else None
+            if m:
+                x1, y1, x2, y2 = map(int, m.groups())
+                hits.append((n.get("clickable") == "true", (x1 + x2) // 2, (y1 + y2) // 2))
+        if not hits:
+            return 1
+        pick = next((h for h in hits if h[0]), hits[0]) if cmd == "exact" else hits[0]
+        print(pick[1], pick[2])
+        return 0
     return 2
 
 

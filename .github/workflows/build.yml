@@ -97,9 +97,16 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash ci/emulator-test.sh
 
-      # The app targets Android 16, where the screen edges and Back work differently.
+      - name: Did Android 14 pass
+        if: ${{ !cancelled() }}
+        run: |
+          cat out/emulator/verdict.txt || true
+          if grep -q "^PASS" out/emulator/verdict.txt 2>/dev/null; then echo "FIRST_PASSED=yes" >> "$GITHUB_ENV"; fi
+
+      # The app targets Android 16, where the screen edges and Back work differently. It runs only
+      # once Android 14 passes, so a broken build reports back sooner.
       - name: Run the app in an emulator (Android 16)
-        if: ${{ !cancelled() && hashFiles('app/build/outputs/apk/debug/app-debug.apk') != '' }}
+        if: ${{ !cancelled() && env.FIRST_PASSED == 'yes' }}
         continue-on-error: true
         timeout-minutes: 40
         uses: reactivecircus/android-emulator-runner@v2
@@ -140,7 +147,7 @@ jobs:
           cp app/build/outputs/apk/debug/*.apk out/ 2>/dev/null || true
           cp app/build/test-results/testDebugUnitTest/*.xml out/tests/ 2>/dev/null || true
           cp app/build/reports/lint-results-debug.* out/lint/ 2>/dev/null || true
-          rm -f out/lint/*.html out/lint/*.sarif out/portainer/jwt.txt
+          rm -f out/lint/*.html out/lint/*.sarif out/portainer/jwt.txt out/portainer/admin-password
           python3 - <<'PY'
           import glob, xml.etree.ElementTree as ET
           total = fails = 0

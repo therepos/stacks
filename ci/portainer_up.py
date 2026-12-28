@@ -39,8 +39,12 @@ def call(method, path, body=None, jwt=None):
 def main():
     image = os.environ.get("PORTAINER_IMAGE", "portainer/portainer-ce:lts")
     sh("docker", "rm", "-f", "portainer", "loose")
+    # The admin account is made at start-up from a password file, as Portainer's own docs describe.
+    pw = os.path.abspath(f"{OUT}/admin-password")
+    open(pw, "w").write(PASSWORD)
     r = sh("docker", "run", "-d", "--name", "portainer", "-p", "9000:9000",
-           "-v", "/var/run/docker.sock:/var/run/docker.sock", image)
+           "-v", "/var/run/docker.sock:/var/run/docker.sock", "-v", f"{pw}:/tmp/portainer_password:ro",
+           image, "--admin-password-file", "/tmp/portainer_password")
     print(r.stdout, r.stderr)
     for _ in range(60):
         try:
@@ -57,8 +61,11 @@ def main():
     json.dump(status, open(f"{OUT}/status.json", "w"), indent=1)
     print("Portainer", status)
 
-    print("admin:", call("POST", "/api/users/admin/init", {"Username": "admin", "Password": PASSWORD})[0])
     code, auth = call("POST", "/api/auth", {"Username": "admin", "Password": PASSWORD})
+    print("sign in:", code, auth if code != 200 else "ok")
+    if code != 200:
+        print(sh("docker", "logs", "portainer").stderr[-3000:])
+        return 1
     jwt = auth["jwt"]
     open(f"{OUT}/jwt.txt", "w").write(jwt)
 
@@ -88,6 +95,7 @@ def main():
 
     print(sh("docker", "run", "-d", "--name", "loose", "busybox:1.36", "sleep", "36000").stdout)
     time.sleep(5)
+    os.remove(pw)
     for name, path in [("stacks", "/api/stacks"), ("endpoints", "/api/endpoints"),
                        ("containers", f"/api/endpoints/{env}/docker/containers/json?all=true")]:
         code, data = call("GET", path, jwt=jwt)
