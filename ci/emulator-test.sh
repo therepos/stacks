@@ -10,7 +10,8 @@ mkdir -p "$OUT"
 P=http://localhost:9000
 APP_ADDRESS=http://10.0.2.2:9000
 PASSWORD=stacks-test-password
-JWT=$(cat out/portainer/jwt.txt 2>/dev/null)
+# A fresh admin sign-in for this script's own checks: Portainer forgets earlier ones when it restarts.
+JWT=$(curl -s -m 30 -X POST -H "Content-Type: application/json" -d "{\"Username\":\"admin\",\"Password\":\"$PASSWORD\"}" "$P/api/auth" | python3 -c "import json,sys; print(json.load(sys.stdin).get('jwt',''))")
 ENV=$(cat out/portainer/env.txt 2>/dev/null)
 
 log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$OUT/steps.txt"; }

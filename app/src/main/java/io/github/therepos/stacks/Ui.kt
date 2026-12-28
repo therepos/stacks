@@ -275,7 +275,12 @@ class Sheet(private val ctx: Context, title: String) {
             setBackgroundColor(Th.scrim)
             setOnClickListener { dialog.dismiss() }
             addView(panel, FrameLayout.LayoutParams(MATCH, WRAP, Gravity.BOTTOM))
-            fitsSystemWindows = true
+            // The sheet runs to the very bottom edge; its content stays clear of the system bar.
+            setOnApplyWindowInsetsListener { _, insets ->
+                val i = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.ime())
+                panel.setPadding(ctx.dp(18), ctx.dp(18), ctx.dp(18), ctx.dp(26) + i.bottom)
+                android.view.WindowInsets.CONSUMED
+            }
         }
         dialog.setContentView(scrim)
         dialog.window?.apply {
