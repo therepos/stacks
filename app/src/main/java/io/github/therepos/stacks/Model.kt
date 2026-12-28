@@ -141,15 +141,15 @@ object Parse {
 object Rules {
     /** Turns what the person typed into a full address, or null when it cannot be one. */
     fun address(input: String): String? {
-        var s = input.trim().trimEnd('/')
+        var s = input.trim()
         if (s.isEmpty() || s.contains(' ')) return null
         if (!s.startsWith("http://", true) && !s.startsWith("https://", true)) s = "https://$s"
         val scheme = s.substringBefore("://").lowercase()
-        val rest = s.substringAfter("://")
+        // Portainer's own page address ends in /#!/... : keep only what comes before it.
+        val rest = s.substringAfter("://").substringBefore("/#").trimEnd('/')
         val host = rest.substringBefore('/').substringBefore(':')
         if (host.isEmpty() || !host.all { it.isLetterOrDigit() || it == '.' || it == '-' }) return null
-        // Portainer's own page address ends in /#!/... : keep only what comes before it.
-        return scheme + "://" + rest.substringBefore("/#").trimEnd('/')
+        return "$scheme://$rest"
     }
 
     /** Compose projects that run on the server but were not made in Portainer. */
@@ -229,6 +229,7 @@ object Rules {
 
     private val errorWords = Regex("""\b(error|fatal|panic|exception|failed|denied|refused)\b""", RegexOption.IGNORE_CASE)
     private val stamp = Regex("""^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})\S*\s?(.*)$""")
+    private val clock = java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")
     private val ansi = Regex("\u001B\\[[0-9;?]*[A-Za-z]")
 
     /** Splits log text into lines; Docker's leading timestamp becomes the short clock time. */
@@ -239,7 +240,7 @@ object Rules {
             if (m == null) LogLine("", line, errorWords.containsMatchIn(line)) else {
                 val body = m.groupValues[3]
                 val time = try {
-                    java.time.Instant.parse(line.substringBefore(' ')).atZone(zone).toLocalTime().withNano(0).toString().padEnd(8, '0').take(8)
+                    clock.format(java.time.Instant.parse(line.substringBefore(' ')).atZone(zone))
                 } catch (e: Exception) {
                     m.groupValues[2]
                 }

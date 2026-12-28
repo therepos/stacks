@@ -26,6 +26,8 @@ class RulesTest {
         assertNull(Rules.address(""))
         assertNull(Rules.address("my server"))
         assertNull(Rules.address("https://"))
+        assertNull(Rules.address("http://bad_host!"))
+        assertEquals("http://nas:9000", Rules.address("http://nas:9000/"))
     }
 
     @Test fun exitCodeAndSince() {
@@ -80,12 +82,12 @@ class RulesTest {
     }
 
     @Test fun logLinesSplitTimeAndFlagErrors() {
-        val text = "2026-12-28T04:41:02.123456789Z Backup started\n2026-12-28T04:42:10.000000000Z Error: no space left\n\u001B[31mno stamp here\u001B[0m\n"
+        val text = "2026-12-28T04:41:02.123456789Z Backup started\n2026-12-28T04:42:00Z Error: no space left\n\u001B[31mno stamp here\u001B[0m\n"
         val lines = Rules.logLines(text, ZoneId.of("Asia/Singapore"))
         assertEquals(3, lines.size)
         assertEquals(LogLine("12:41:02", "Backup started", false), lines[0])
         assertTrue(lines[1].error)
-        assertEquals("12:42:10", lines[1].time)
+        assertEquals("12:42:00", lines[1].time)
         assertEquals(LogLine("", "no stamp here", false), lines[2])
     }
 
