@@ -1,0 +1,80 @@
+# Agent instructions
+
+Stacks is an Android app (`io.github.therepos.stacks`) for running Portainer from a phone: stacks,
+containers, restart, redeploy, logs, what needs attention. It belongs to the same family as Places
+and Cues (formerly Dockby), by therepos. The owner is non-technical and uses a Samsung S25 Ultra on
+Android 16. The repo is public but the app is early.
+
+## Working with the owner
+
+- Discuss first and show a mock; change the app only when he says "build".
+- Answer with the conclusion in plain words, one to three sentences. Explain only when asked.
+- Say what was verified and what was not. Nothing here can be tested on his phone or his Portainer:
+  name what he should try.
+- Interface text is for non-technical users: short labels, no jargon, errors that say what to do.
+
+## Layout
+
+- `app/src/main/java/io/github/therepos/stacks/`
+  - `Model.kt`: what Portainer and Docker report (`Parse`) and every decision made from it (`Rules`):
+    stack summaries, what counts as a problem, log splitting, address clean-up. Pure, unit-tested.
+  - `Api.kt`: every call to Portainer. Blocking; always called through `Bg` or `Screen.load`.
+  - `Vault.kt`: what is remembered. The Portainer key is encrypted with an Android Keystore key.
+  - `Ui.kt`: colours (`Th`), background work (`Bg`) and the small view toolkit. No XML layouts:
+    every screen is built in Kotlin.
+  - `MainActivity.kt`: the one activity, the pile of `Screen`s, Back, light/dark, the unlock rule.
+  - `Entry.kt` (address, sign-in, unlock, settings), `Home.kt` (the three lists),
+    `Detail.kt` (stack, container, logs, variables, compose file, redeploy, the sheets).
+- `ci/`: `portainer_up.py` starts a real Portainer with test stacks on the build machine;
+  `emulator-test.sh` walks the app through it; `check-results.py` is the pass/fail gate;
+  `fixtures/` holds the two test compose files (one is deployed by Portainer from this repo).
+- The mocks the app follows: https://claude.ai/artifact/Uro6qmrYZE1xfVBXQoCFh6 (owner's account).
+
+## Build and release
+
+- Kotlin, plain Views, no androidx or other libraries (unit tests alone use `org.json`).
+  minSdk 31, target and compile SDK 36.
+- Cloud sessions cannot compile with Gradle (Google's SDK hosts are unreachable): GitHub Actions
+  builds and tests. Every push to any branch runs `build.yml`: build, unit tests, lint, then the
+  walkthrough on Android 14 and Android 16 against Portainer CE (`portainer/portainer-ce:lts`).
+- Results land on the `build-output` branch: `run.txt`, `build-errors.txt`, `tests/summary.txt`,
+  `portainer/*.json` (what Portainer really answered), and `emulator/` and `emulator36/` with
+  `verdict.txt`, `results.txt`, screenshots and screen dumps. Look at the screenshots, not only
+  the verdict.
+- A push to `main` publishes pre-release `v0.1.<run number>` with `Stacks.apk` only when the APK was
+  signed in that run and both walkthroughs print `PASS`. Put `[skip ci]` in the commit message when
+  the app itself does not change.
+- Signing key: repo secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` (the alias is read from the
+  keystore). Never commit it, never print it. Cloud sessions cannot set secrets.
+- In Singapore the owner's phone installs only an app whose ID and signing key are registered in
+  his Android Developer Console account (Package names, Register package name).
+
+## Rules
+
+- The app talks only to the Portainer address the person entered: `PRIVACY.md` promises this.
+  A change to permissions or to what is stored updates `PRIVACY.md` in the same commit.
+- Never store the password. Never log or show the Portainer key.
+- Do not use the name or logo of Portainer in the app's name or icon; say "not connected with
+  Portainer" where the app describes itself.
+- Redeploy must send the stack's variables back unchanged (walkthrough check
+  `redeploy_kept_variables`): Portainer replaces them with whatever the call carries.
+- Progress screens show only what the app can observe: sent, Portainer finished, containers still
+  up. Portainer does not report steps in between.
+- A container that exited with code 0 is not a problem; non-zero, restarting, dead or unhealthy is.
+- Plain http is allowed for home-network addresses. A certificate Android does not trust is an
+  error with an explanation, never something to bypass.
+
+## Tests
+
+- Every behaviour change gets a line in `ci/emulator-test.sh` (`result "<name>: ..."`) and an
+  entry in `ci/check-results.py`; pure logic gets a unit test in `RulesTest.kt`.
+- Tap by text with `tap_exact`; `tap_on` matches the first text that contains the words.
+
+## Status
+
+- Phase 1 built: address, sign in (password or access token), unlock, stacks, containers,
+  attention, stack and container pages, restart, stop/start, redeploy (Git and pasted stacks),
+  logs, read-only variables and compose file, settings, light and dark.
+- Not built: editing variables, new deployments, compose repositories, alerts (phases 2 and 3 in
+  the mocks). The Deploy tab is left out until then.
+- Checked only in the emulator against Portainer CE, never on the owner's phone or his Portainer.
