@@ -568,7 +568,7 @@ class DeployScreen(act: MainActivity, private val stack: Stack, private val pull
         val what = listOfNotNull(if (pull) "newest images" else null, if (stack.git != null) "latest compose file" else "saved compose file", if (prune) "prune" else null).joinToString(", ")
         box.addView(ctx.card(
             stepRow(0, "Sent to Portainer", what.replaceFirstChar { it.uppercase() }),
-            stepRow(if (failed) 3 else if (step == 1) 1 else 0, if (failed) "Portainer stopped with an error" else "Portainer is working on it", if (failed) "" else "Downloading images and recreating containers. Often under a minute."),
+            stepRow(if (failed) 3 else if (step == 1) 1 else 0, when { failed -> "Portainer stopped with an error"; step == 1 -> "Portainer is working on it"; else -> "Portainer finished" }, when { failed -> ""; step == 1 -> "Downloading images and recreating containers. Often under a minute."; else -> "It reported no errors." }),
             if (failed) null else stepRow(when (step) { 1 -> 2; 2 -> 1; else -> if (verdict?.tone == Tone.OK) 0 else 3 }, "Check that it stays up", verdict?.text ?: "Watches the containers for 20 seconds"),
         ).apply { pad(14, 0, 14, 0) })
 

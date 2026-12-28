@@ -19,7 +19,8 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def sh(*cmd):
-    print("$", " ".join(cmd), flush=True)
+    # The log is public: never print a sign-in token.
+    print("$", " ".join("Authorization: Bearer ***" if c.startswith("Authorization:") else c for c in cmd), flush=True)
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
@@ -95,7 +96,6 @@ def main():
 
     print(sh("docker", "run", "-d", "--name", "loose", "busybox:1.36", "sleep", "36000").stdout)
     time.sleep(5)
-    os.remove(pw)
     for name, path in [("stacks", "/api/stacks"), ("endpoints", "/api/endpoints"),
                        ("containers", f"/api/endpoints/{env}/docker/containers/json?all=true")]:
         code, data = call("GET", path, jwt=jwt)

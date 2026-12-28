@@ -2,7 +2,7 @@
 
 Stacks is an Android app (`io.github.therepos.stacks`) for running Portainer from a phone: stacks,
 containers, restart, redeploy, logs, what needs attention. It belongs to the same family as Places
-and Cues (formerly Dockby), by therepos. The owner is non-technical and uses a Samsung S25 Ultra on
+and Dockby (to be renamed Cues, `io.github.therepos.cues`), by therepos. The owner is non-technical and uses a Samsung S25 Ultra on
 Android 16. The repo is public but the app is early.
 
 ## Working with the owner

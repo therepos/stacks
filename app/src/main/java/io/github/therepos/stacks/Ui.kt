@@ -254,7 +254,7 @@ fun Context.page(content: LinearLayout): ScrollView = ScrollView(this).apply {
 
 /** A panel that slides up from the bottom over a dimmed screen. */
 class Sheet(private val ctx: Context, title: String) {
-    private val dialog = Dialog(ctx, android.R.style.Theme_DeviceDefault_Light_NoActionBar)
+    private val dialog = Dialog(ctx, if (Th.dark) android.R.style.Theme_DeviceDefault_NoActionBar else android.R.style.Theme_DeviceDefault_Light_NoActionBar)
     val body: LinearLayout = ctx.col()
 
     init {
@@ -282,6 +282,11 @@ class Sheet(private val ctx: Context, title: String) {
             setBackgroundDrawable(ColorDrawable(0))
             setLayout(MATCH, MATCH)
             clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            // Before Android 15 the bar under the sheet has its own colour: match the sheet.
+            @Suppress("DEPRECATION")
+            navigationBarColor = Th.bg
+            @Suppress("DEPRECATION")
+            statusBarColor = 0
         }
     }
 
