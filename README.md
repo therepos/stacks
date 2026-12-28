@@ -7,7 +7,7 @@ containers, restart, redeploy, read logs, and spot what needs attention.
 
 - Signs in with your own Portainer address and login. No extra server to host.
 - Your password is never stored. Portainer gives the app its own key, kept encrypted on the phone,
-  and Sign out removes that key from Portainer again.
+  and sign out removes that key from Portainer again.
 - Talks only to your Portainer. No ads, no analytics, no other servers.
 
 Stacks is not made by, endorsed by or connected with Portainer.

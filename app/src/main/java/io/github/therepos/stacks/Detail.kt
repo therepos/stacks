@@ -82,9 +82,13 @@ fun Screen.askRedeploy(stack: Stack) {
     var pull = true
     var prune = false
     val sheet = Sheet(ctx, "Redeploy ${stack.name}")
-    sheet.add(ctx.toggleRow("Get the newest images", "Downloads newer versions first", pull) { pull = it })
-    sheet.add(ctx.toggleRow("Prune", "Removes containers no longer in the compose file", prune) { prune = it })
+    sheet.add(ctx.toggleRow("Pull newest images", "Downloads newer versions first", pull) { pull = it })
+    sheet.add(ctx.toggleRow("Prune", "Removes containers no longer in the compose file. Volumes and folders stay.", prune) { prune = it })
     val source = if (stack.git != null) "Uses the latest ${stack.git.path} from ${Rules.repoName(stack.git.url)}." else "Uses the compose file saved in Portainer."
+    sheet.add(ctx.listRow("View compose file", "The version Portainer holds now") {
+        sheet.close()
+        act.go(ComposeScreen(act, stack))
+    })
     sheet.add(ctx.label("$source Variables stay unchanged.", 14f, Th.sub).lay(MATCH, WRAP, t = 10, b = 18))
     sheet.add(ctx.row(
         ctx.button("Cancel") { sheet.close() }.lay(0, 48, 1f, r = 10),
@@ -94,6 +98,22 @@ fun Screen.askRedeploy(stack: Stack) {
         }.lay(0, 48, 1f),
     ))
     sheet.show()
+}
+
+fun Screen.askStop(stack: Stack, after: () -> Unit) {
+    confirm("Stop ${stack.name}?", "Its containers stay off until the stack is started again.", "Stop", R.drawable.ic_stop) {
+        perform("Stopping ${stack.name}", "${stack.name} stopped", { App.api?.stackDo(stack, "stop") }, after)
+    }
+}
+
+fun Screen.startStack(stack: Stack, after: () -> Unit) {
+    perform("Starting ${stack.name}", "${stack.name} started", { App.api?.stackDo(stack, "start") }, after)
+}
+
+/** Three buttons share one row on the stack page, so each gives up some padding. */
+private fun LinearLayout.compact() = apply {
+    pad(8, 0, 8, 0)
+    (getChildAt(childCount - 1) as? android.widget.TextView)?.apply { textSize = 14f; maxLines = 1 }
 }
 
 /** Press and hold a stack on the list. */
@@ -113,12 +133,10 @@ fun quickActions(screen: Screen, stack: Stack, after: () -> Unit) = with(screen)
         })
         if (stack.active && running > 0) sheet.add(actionRow(R.drawable.ic_stop, "Stop", "Stays off until started") {
             sheet.close()
-            confirm("Stop ${stack.name}?", "Its containers stay off until the stack is started again.", "Stop", R.drawable.ic_stop) {
-                perform("Stopping ${stack.name}", "${stack.name} stopped", { App.api?.stackDo(stack, "stop") }, after)
-            }
+            askStop(stack, after)
         }) else sheet.add(actionRow(R.drawable.ic_play, "Start", "Brings its containers back up") {
             sheet.close()
-            perform("Starting ${stack.name}", "${stack.name} started", { App.api?.stackDo(stack, "start") }, after)
+            startStack(stack, after)
         })
     }
     sheet.show()
@@ -161,8 +179,11 @@ class StackScreen(act: MainActivity, private val name: String) : Screen(act) {
         ).lay(MATCH, WRAP, t = 4, b = 16))
 
         box.addView(ctx.row(
-            if (stack.managed) ctx.button("Redeploy", R.drawable.ic_up, primary = true) { askRedeploy(stack) }.lay(0, 48, 1f, r = 10) else null,
-            ctx.button("Restart", R.drawable.ic_restart, primary = !stack.managed) { askRestart(stack) { fill() } }.lay(0, 48, 1f),
+            if (stack.managed) ctx.button("Redeploy", R.drawable.ic_up, primary = true) { askRedeploy(stack) }.compact().lay(0, 48, 1f, r = 8) else null,
+            ctx.button("Restart", R.drawable.ic_restart, primary = !stack.managed) { askRestart(stack) { fill() } }.also { if (stack.managed) it.compact() }.lay(0, 48, 1f),
+            if (!stack.managed) null
+            else if (stack.active && running > 0) ctx.button("Stop", R.drawable.ic_stop) { askStop(stack) { fill() } }.compact().lay(0, 48, 1f, l = 8)
+            else ctx.button("Start", R.drawable.ic_play) { startStack(stack) { fill() } }.compact().lay(0, 48, 1f, l = 8),
         ).lay(MATCH, WRAP, b = 22))
 
         box.addView(ctx.heading("Containers"))

@@ -79,7 +79,7 @@ Android 16. The repo is public but the app is early.
   logs, read-only variables and compose file, settings, light and dark.
 - Not built: editing variables, new deployments, compose repositories, alerts (phases 2 and 3 in
   the mocks). The Deploy tab is left out until then.
-- Both walkthroughs pass (41 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
+- Both walkthroughs pass (45 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
   the owner's phone or his Portainer.
 - No release yet. Waiting on the owner: the two signing secrets in this repo (he may reuse Dockby's
   key) and registering `io.github.therepos.stacks` with that key in his Android Developer Console.

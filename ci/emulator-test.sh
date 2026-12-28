@@ -137,6 +137,19 @@ AFTER=$(docker inspect -f '{{.State.StartedAt}}' demo-web-1)
 result "restart_stack_restarted_container: $([ -n "$AFTER" ] && [ "$BEFORE" != "$AFTER" ] && echo yes || echo no)"
 result "restart_left_it_running: $(docker inspect -f '{{.State.Running}}' demo-web-1)"
 
+# 4b. Stop and start the stack from its page
+result "stop_offered: $(on_screen "Stop")"
+tap_exact "Stop" 2
+shot 08b_stop_sheet
+tap_exact "Stop" 2
+sleep 25
+result "stop_stack_stopped: $([ -z "$(docker ps -q --filter name=demo-web-1)" ] && echo yes || echo no)"
+shot 08c_stopped
+tap_exact "Start" 2
+sleep 30
+result "start_stack_started: $([ -n "$(docker ps -q --filter name=demo-web-1)" ] && echo yes || echo no)"
+shot 08d_started
+
 # 5. Variables and compose file
 tap_exact "Variables" 3
 result "variables_listed: $(on_screen "GREETING")"
@@ -153,6 +166,7 @@ DEMO=$(stack_id demo)
 U1=$(stack_field "$DEMO" UpdateDate)
 tap_exact "Redeploy" 2
 result "prune_offered: $(on_screen "Prune")"
+result "pull_offered: $(on_screen "Pull newest images")"
 shot 11_redeploy_sheet
 tap_exact "Redeploy" 2
 shot 12_redeploying

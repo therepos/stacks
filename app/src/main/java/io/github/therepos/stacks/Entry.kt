@@ -91,7 +91,7 @@ class SignInScreen(act: MainActivity, private val tokenMode: Boolean = false, pr
 
         val user = Field(ctx, "Username")
         if (App.vault.username != "Access token") user.input.setText(App.vault.username)
-        val pass = Field(ctx, "Password", password = true, help = "Not kept on this phone. Portainer gives this app its own key, which Sign out removes.")
+        val pass = Field(ctx, "Password", password = true, help = "Not kept on this phone. Portainer gives this app its own key, which sign out removes.")
         val token = Field(ctx, "Access token", password = true, help = "Made in Portainer under My account, Access tokens.")
         val error = errorLabel()
         error.say(notice)
