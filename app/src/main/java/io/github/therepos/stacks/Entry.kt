@@ -35,15 +35,15 @@ class ConnectScreen(act: MainActivity) : Screen(act) {
             }.lay(44, 44, r = 10),
             ctx.title("Stacks", 36f),
         )
-        val field = Field(ctx, "Portainer address", "https://portainer.example.com", url = true, help = "The address you open in your browser.")
+        val field = Field(ctx, "Portainer address", "https://portainer.example.com", url = true, help = "The address used to open Portainer in a browser.")
         App.vault.base?.let { field.input.setText(it) }
-        val warn = ctx.label("This address is not encrypted. Use it only on your own network.", 13f, Th.sub).apply { visibility = View.GONE }
+        val warn = ctx.label("This address is not encrypted. Use it only on a home network.", 13f, Th.sub).apply { visibility = View.GONE }
         val error = errorLabel()
         lateinit var go: LinearLayout
         go = ctx.button("Continue", R.drawable.ic_chevron, primary = true) {
             val address = Rules.address(field.value)
             if (address == null) {
-                error.say("Enter the address you use to open Portainer.")
+                error.say("Enter the Portainer address.")
                 return@button
             }
             error.say(null)
@@ -62,7 +62,7 @@ class ConnectScreen(act: MainActivity) : Screen(act) {
         }
         return centered(
             mark,
-            ctx.label("Your Portainer, made for your phone.", 15f, Th.sub).lay(t = 8, b = 22),
+            ctx.label("Portainer, made for the phone.", 15f, Th.sub).lay(t = 8, b = 22),
             field.view,
             warn.lay(t = 8),
             error.lay(t = 10),
@@ -92,7 +92,7 @@ class SignInScreen(act: MainActivity, private val tokenMode: Boolean = false, pr
         val user = Field(ctx, "Username")
         if (App.vault.username != "Access token") user.input.setText(App.vault.username)
         val pass = Field(ctx, "Password", password = true, help = "Not kept on this phone. Portainer gives this app its own key, which Sign out removes.")
-        val token = Field(ctx, "Access token", password = true, help = "Make one in Portainer: tap your name, My account, Access tokens.")
+        val token = Field(ctx, "Access token", password = true, help = "Made in Portainer under My account, Access tokens.")
         val error = errorLabel()
         error.say(notice)
 
@@ -102,7 +102,7 @@ class SignInScreen(act: MainActivity, private val tokenMode: Boolean = false, pr
             val p = pass.value
             val t = token.value.trim()
             if (if (tokenMode) t.isEmpty() else (u.isEmpty() || p.isEmpty())) {
-                error.say(if (tokenMode) "Paste your access token." else "Enter your username and password.")
+                error.say(if (tokenMode) "Paste the access token." else "Enter the username and password.")
                 return@button
             }
             error.say(null)
@@ -131,7 +131,7 @@ class SignInScreen(act: MainActivity, private val tokenMode: Boolean = false, pr
         }
         return centered(
             ctx.title("Sign in"),
-            ctx.label(if (tokenMode) "Use an access token from your Portainer account." else "Use your Portainer username and password.", 15f, Th.sub).lay(t = 6, b = 16),
+            ctx.label(if (tokenMode) "Use an access token from Portainer." else "Use the Portainer username and password.", 15f, Th.sub).lay(t = 6, b = 16),
             server.lay(MATCH, WRAP, b = 16),
             if (tokenMode) token.view else user.view,
             if (tokenMode) null else pass.view.lay(MATCH, WRAP, t = 14),
@@ -166,7 +166,7 @@ class SignInScreen(act: MainActivity, private val tokenMode: Boolean = false, pr
             name = me?.first?.ifEmpty { null } ?: "Access token"
         } else {
             userId = Parse.jwtUserId(api.jwt ?: "") ?: me?.second
-                ?: throw ApiError(0, "Signed in, but Portainer did not say who you are. Use an access token instead.")
+                ?: throw ApiError(0, "Signed in, but Portainer did not return the account. Use an access token instead.")
             val made = try {
                 api.createKey(userId, password, "Stacks on ${Build.MODEL}")
             } catch (e: ApiError) {
@@ -242,7 +242,7 @@ class SettingsScreen(act: MainActivity) : Screen(act) {
             }.lay(44, 44, r = 12),
             ctx.col(
                 ctx.label(v.username, 16f, Th.text, bold = true).oneLine(),
-                ctx.label("Your Portainer account", 13f, Th.sub).lay(t = 2),
+                ctx.label("Portainer account", 13f, Th.sub).lay(t = 2),
             ).lay(0, WRAP, 1f),
             ctx.label("Sign out", 14f, Th.text, bold = true).apply {
                 gravity = Gravity.CENTER
@@ -252,7 +252,7 @@ class SettingsScreen(act: MainActivity) : Screen(act) {
             }.lay(WRAP, 44),
         ).pad(14, 12, 14, 12)
 
-        val lock = ctx.toggleRow("Fingerprint unlock", if (act.secure()) "Asks when you open Stacks" else "Set a screen lock on this phone first", v.lock) { v.lock = it }.pad(14, 4, 8, 4)
+        val lock = ctx.toggleRow("Fingerprint unlock", if (act.secure()) "Asks when Stacks opens" else "Set a screen lock on this phone first", v.lock) { v.lock = it }.pad(14, 4, 8, 4)
 
         val themes = listOf("device" to "Device", "light" to "Light", "dark" to "Dark")
         val seg = ctx.row().apply { background = shape(Th.soft, ctx.dp(24).toFloat()); pad(4, 4, 4, 4) }

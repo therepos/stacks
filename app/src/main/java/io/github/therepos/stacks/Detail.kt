@@ -54,7 +54,7 @@ private fun Screen.perform(working: String, done: String, work: () -> Unit, afte
     val sheet = Sheet(ctx, working)
     sheet.add(ctx.row(
         ProgressBar(ctx).lay(28, 28, r = 12),
-        ctx.label("This can take a few seconds. You can close this; it carries on.", 14f, Th.sub).lay(0, WRAP, 1f),
+        ctx.label("Takes a few seconds. Carries on if closed.", 14f, Th.sub).lay(0, WRAP, 1f),
     ))
     sheet.show()
     Bg.run(work) { r ->
@@ -83,10 +83,9 @@ fun Screen.askRedeploy(stack: Stack) {
     var prune = false
     val sheet = Sheet(ctx, "Redeploy ${stack.name}")
     sheet.add(ctx.toggleRow("Get the newest images", "Downloads newer versions first", pull) { pull = it })
-    sheet.add(ctx.toggleRow("Remove what the file no longer lists", "Called prune in Portainer. Deletes leftover containers.", prune) { prune = it })
+    sheet.add(ctx.toggleRow("Prune", "Removes containers no longer in the compose file", prune) { prune = it })
     val source = if (stack.git != null) "Uses the latest ${stack.git.path} from ${Rules.repoName(stack.git.url)}." else "Uses the compose file saved in Portainer."
-    val vars = stack.env.size
-    sheet.add(ctx.label("$source Your $vars variable${if (vars == 1) " stays" else "s stay"} as ${if (vars == 1) "it is" else "they are"}.", 14f, Th.sub).lay(MATCH, WRAP, t = 10, b = 18))
+    sheet.add(ctx.label("$source Variables stay unchanged.", 14f, Th.sub).lay(MATCH, WRAP, t = 10, b = 18))
     sheet.add(ctx.row(
         ctx.button("Cancel") { sheet.close() }.lay(0, 48, 1f, r = 10),
         ctx.button("Redeploy", R.drawable.ic_up, primary = true) {
@@ -112,9 +111,9 @@ fun quickActions(screen: Screen, stack: Stack, after: () -> Unit) = with(screen)
             sheet.close()
             askRedeploy(stack)
         })
-        if (stack.active && running > 0) sheet.add(actionRow(R.drawable.ic_stop, "Stop", "Stays off until you start it") {
+        if (stack.active && running > 0) sheet.add(actionRow(R.drawable.ic_stop, "Stop", "Stays off until started") {
             sheet.close()
-            confirm("Stop ${stack.name}?", "Its containers stay off until you start the stack again.", "Stop", R.drawable.ic_stop) {
+            confirm("Stop ${stack.name}?", "Its containers stay off until the stack is started again.", "Stop", R.drawable.ic_stop) {
                 perform("Stopping ${stack.name}", "${stack.name} stopped", { App.api?.stackDo(stack, "stop") }, after)
             }
         }) else sheet.add(actionRow(R.drawable.ic_play, "Start", "Brings its containers back up") {
@@ -254,9 +253,9 @@ class ContainerScreen(act: MainActivity, private val id: String) : Screen(act) {
         val up = c.state == "running"
         val more = ctx.roundButton(R.drawable.ic_more, "More actions") {
             val sheet = Sheet(ctx, c.name)
-            if (up) sheet.add(actionRow(R.drawable.ic_stop, "Stop", "Stays off until you start it") {
+            if (up) sheet.add(actionRow(R.drawable.ic_stop, "Stop", "Stays off until started") {
                 sheet.close()
-                confirm("Stop ${c.name}?", "It stays off until you start it again.", "Stop", R.drawable.ic_stop) { doIt(c, "stop", "Stopping ${c.name}", "${c.name} stopped") }
+                confirm("Stop ${c.name}?", "Stays off until started again.", "Stop", R.drawable.ic_stop) { doIt(c, "stop", "Stopping ${c.name}", "${c.name} stopped") }
             }) else sheet.add(actionRow(R.drawable.ic_play, "Start", "Brings it back up") {
                 sheet.close()
                 doIt(c, "start", "Starting ${c.name}", "${c.name} started")
@@ -295,7 +294,7 @@ class ContainerScreen(act: MainActivity, private val id: String) : Screen(act) {
 
         box.addView(ctx.row(
             (if (up) ctx.button("Restart", R.drawable.ic_restart, primary = true) {
-                confirm("Restart ${c.name}?", "It will be unavailable for a few seconds. Nothing you saved is lost.", "Restart", R.drawable.ic_restart) { doIt(c, "restart", "Restarting ${c.name}", "${c.name} restarted") }
+                confirm("Restart ${c.name}?", "Unavailable for a few seconds. Data is kept.", "Restart", R.drawable.ic_restart) { doIt(c, "restart", "Restarting ${c.name}", "${c.name} restarted") }
             } else ctx.button("Start", R.drawable.ic_play, primary = true) { doIt(c, "start", "Starting ${c.name}", "${c.name} started") }).lay(0, 48, 1f, r = 10),
             ctx.button("Logs", R.drawable.ic_logs) { act.go(LogsScreen(act, c.id)) }.lay(0, 48, 1f),
         ).lay(MATCH, WRAP, b = 12))
@@ -436,7 +435,7 @@ class VariablesScreen(act: MainActivity, private val stack: Stack) : Screen(act)
                 }
             }
         }.toTypedArray()))
-        box.addView(ctx.label("Read-only for now. Change variables in Portainer; editing here comes in the next version.", 13f, Th.sub).pad(6, 12, 6, 0))
+        box.addView(ctx.label("Read-only for now. Editing comes in the next version.", 13f, Th.sub).pad(6, 12, 6, 0))
     }
 }
 
@@ -555,14 +554,13 @@ class DeployScreen(act: MainActivity, private val stack: Stack, private val pull
         val now = snap?.stacks?.firstOrNull { it.name == stack.name }?.let { Rules.summary(it, snap.of(it)) }
         box.addView(ctx.title(when {
             failed -> "Redeploy did not finish"
-            step == 3 && verdict?.tone != Tone.OK -> "Redeployed, but check it"
-            step == 3 -> "${stack.name} redeployed"
+            step == 3 -> "Redeployed"
             else -> "Redeploying ${stack.name}"
         }))
         box.addView(ctx.label(when {
             failed -> "Right now ${stack.name} shows: ${now?.text ?: "unknown"}."
             step == 3 -> "Checked for 20 seconds after Portainer finished."
-            else -> "You can leave this screen. It carries on by itself."
+            else -> "Safe to leave this screen. It carries on by itself."
         }, 14f, Th.sub).lay(MATCH, WRAP, t = 4, b = 10))
 
         val what = listOfNotNull(if (pull) "newest images" else null, if (stack.git != null) "latest compose file" else "saved compose file", if (prune) "prune" else null).joinToString(", ")

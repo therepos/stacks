@@ -92,14 +92,14 @@ shot 01_address
 result "first_screen_asks_address: $(on_screen "Portainer address")"
 type_into "Portainer address" "not%sa%sserver"
 tap_exact "Continue" 2
-result "bad_address_refused: $(on_screen "Enter the address you use")"
+result "bad_address_refused: $(on_screen "Enter the Portainer address")"
 type_into "Portainer address" "http://10.0.2.2:9"
 tap_exact "Continue" 2
 result "dead_address_explained: $(wait_for "not answering" 30)"
 shot 02_address_not_answering
 type_into "Portainer address" "$APP_ADDRESS"
 tap_exact "Continue" 2
-result "address_accepted: $(wait_for "Use your Portainer username" 30)"
+result "address_accepted: $(wait_for "Use the Portainer username" 30)"
 shot 03_sign_in
 
 # 2. Sign in with the Portainer login
@@ -152,11 +152,13 @@ back
 DEMO=$(stack_id demo)
 U1=$(stack_field "$DEMO" UpdateDate)
 tap_exact "Redeploy" 2
+result "prune_offered: $(on_screen "Prune")"
 shot 11_redeploy_sheet
 tap_exact "Redeploy" 2
 shot 12_redeploying
-# demo has a container that fails on purpose, so the honest verdict is "check it".
-result "redeploy_pasted_finished: $(wait_for "but check it" 180)"
+result "redeploy_pasted_finished: $(wait_for "Redeployed" 180)"
+# demo has a container that fails on purpose, so the check must say so.
+result "redeploy_pasted_verdict: $(on_screen "1 of 2 running")"
 shot 13_redeployed_check_it
 U2=$(stack_field "$DEMO" UpdateDate)
 result "redeploy_pasted_reached_portainer: $([ "$U1" != "$U2" ] && echo yes || echo no) before=$U1 after=$U2"
@@ -187,7 +189,8 @@ GIT=$(stack_id fromgit)
 G1=$(stack_field "$GIT" UpdateDate)
 tap_exact "Redeploy" 2
 tap_exact "Redeploy" 2
-result "redeploy_git_finished: $(wait_for "fromgit redeployed" 240)"
+result "redeploy_git_finished: $(wait_for "Redeployed" 240)"
+result "redeploy_git_verdict: $(on_screen "1 running")"
 shot 16_redeployed_git
 G2=$(stack_field "$GIT" UpdateDate)
 result "redeploy_git_reached_portainer: $([ "$G1" != "$G2" ] && echo yes || echo no) before=$G1 after=$G2"
@@ -207,7 +210,7 @@ tap_exact "Stacks" 2
 
 # 10. Settings, dark, sign out
 tap_on "Settings" 2
-result "settings_page: $(on_screen "Your Portainer account")"
+result "settings_page: $(on_screen "Portainer account")"
 shot 19_settings
 tap_exact "Dark" 2
 shot 20_settings_dark
@@ -216,7 +219,7 @@ shot 21_stacks_dark
 tap_on "Settings" 2
 tap_exact "Device" 2
 tap_exact "Sign out" 2
-result "sign_out_returns_to_sign_in: $(wait_for "Use your Portainer username" 20)"
+result "sign_out_returns_to_sign_in: $(wait_for "Use the Portainer username" 20)"
 sleep 4
 result "key_removed_from_portainer: $(keys_named_stacks)"
 

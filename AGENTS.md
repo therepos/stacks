@@ -11,7 +11,9 @@ Android 16. The repo is public but the app is early.
 - Answer with the conclusion in plain words, one to three sentences. Explain only when asked.
 - Say what was verified and what was not. Nothing here can be tested on his phone or his Portainer:
   name what he should try.
-- Interface text is for non-technical users: short labels, no jargon, errors that say what to do.
+- Interface text: short labels, one or two words for a title. Portainer's own terms (prune,
+  redeploy, stack) are fine: the user knows Portainer. No "you" or "your" anywhere. Errors say
+  what to do.
 
 ## Layout
 
@@ -77,7 +79,7 @@ Android 16. The repo is public but the app is early.
   logs, read-only variables and compose file, settings, light and dark.
 - Not built: editing variables, new deployments, compose repositories, alerts (phases 2 and 3 in
   the mocks). The Deploy tab is left out until then.
-- Both walkthroughs pass (38 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
+- Both walkthroughs pass (41 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
   the owner's phone or his Portainer.
 - No release yet. Waiting on the owner: the two signing secrets in this repo (he may reuse Dockby's
   key) and registering `io.github.therepos.stacks` with that key in his Android Developer Console.

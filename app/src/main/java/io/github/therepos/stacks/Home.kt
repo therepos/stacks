@@ -216,7 +216,7 @@ class HomeScreen(act: MainActivity) : Screen(act) {
 
     private fun attention(problems: List<Problem>, snap: Snapshot) {
         if (problems.isEmpty()) {
-            body.addView(ctx.label("Nothing needs you. All ${snap.containers.size} containers are fine or stopped on purpose.", 15f, Th.sub).pad(6, 8, 6, 8))
+            body.addView(ctx.label("Nothing needs attention. All ${snap.containers.size} containers are fine or stopped on purpose.", 15f, Th.sub).pad(6, 8, 6, 8))
             return
         }
         problems.forEach { p ->

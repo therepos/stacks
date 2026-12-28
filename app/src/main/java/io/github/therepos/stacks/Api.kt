@@ -34,16 +34,16 @@ class Api(val base: String, var apiKey: String? = null, var jwt: String? = null)
             val text = c.errorStream?.use { String(it.readBytes()) } ?: ""
             throw ApiError(code, Parse.errorText(text) ?: when (code) {
                 401 -> "Portainer did not accept the sign-in."
-                403 -> "Your Portainer account is not allowed to do this."
+                403 -> "This Portainer account is not allowed to do this."
                 404 -> "Portainer does not have that any more."
                 else -> "Portainer answered with error $code."
             })
         } catch (e: ApiError) {
             throw e
         } catch (e: java.net.UnknownHostException) {
-            throw ApiError(0, "Can't find that address. Check the spelling and your connection.")
+            throw ApiError(0, "Can't find that address. Check the spelling and the connection.")
         } catch (e: javax.net.ssl.SSLException) {
-            throw ApiError(0, "The secure connection failed. If Portainer uses its own certificate, Android will not trust it: use an address with a proper certificate, or http on your home network.")
+            throw ApiError(0, "The secure connection failed. Android does not trust a self-signed certificate: use an address with a trusted certificate, or http on a home network.")
         } catch (e: java.net.SocketTimeoutException) {
             throw ApiError(0, "Portainer took too long to answer.")
         } catch (e: java.io.IOException) {

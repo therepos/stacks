@@ -1,6 +1,6 @@
 # Stacks
 
-Your Portainer, made for your phone. An Android app for the everyday jobs: see your stacks and
+Portainer, made for the phone. An Android app for the everyday jobs: see your stacks and
 containers, restart, redeploy, read logs, and spot what needs attention.
 
 **Early: not ready for general use.** It is being built in phases and proven on one server first.
