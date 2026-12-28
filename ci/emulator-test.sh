@@ -120,6 +120,8 @@ result "attention_banner: $(on_screen "Needs attention")"
 
 # 3. Press and hold a stack
 hold_exact "demo"
+# The list redraws every 20 seconds, which can cancel a hold in progress: try once more.
+[ "$(on_screen "About 10 seconds")" = yes ] || hold_exact "demo"
 result "hold_opens_actions: $(on_screen "About 10 seconds")"
 shot 06_quick_actions
 tap_on "Close" 2
