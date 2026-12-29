@@ -92,6 +92,9 @@ Android 16. The repo is public but the app is early.
 - Not built: editing variables of a running stack, alerts (phases 2 and 3 in the mocks).
 - Both walkthroughs pass (69 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
   the owner's phone or his Portainer.
+- Latest release: `v0.1.18` (29 Dec 2026), the first with Deploy.
 - First release: `v0.1.13`, signed with the Stacks key (its own, not the Cues one; SHA-256 starts `F0:88:A5:3A`).
   `io.github.therepos.stacks` is registered with that key in the owner's Android Developer Console (in review on
   28 Dec 2026). The owner has yet to install it on his phone and try it against his Portainer.
+- Asked for next: updating Portainer itself from Settings, as `update` in `therepos/proxmox` `apps/setup-portainer.sh`
+  does (pull the image, recreate the container with the same settings). Show a mock first.
