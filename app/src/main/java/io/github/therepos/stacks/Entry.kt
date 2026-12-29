@@ -16,9 +16,9 @@ private fun Screen.centered(vararg views: View?): View {
     return ctx.page(c)
 }
 
-private fun Screen.errorLabel(): TextView = ctx.label("", 14f, Th.bad).apply { visibility = View.GONE }
+fun Screen.errorLabel(): TextView = ctx.label("", 14f, Th.bad).apply { visibility = View.GONE }
 
-private fun TextView.say(s: String?) {
+fun TextView.say(s: String?) {
     text = s ?: ""
     visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
 }
@@ -219,9 +219,11 @@ class UnlockScreen(act: MainActivity) : Screen(act) {
     }
 }
 
-/** Removes this phone's key from Portainer (when the app made it) and forgets the sign-in. */
+/** Removes this phone's key from Portainer (when the app made it) and forgets the sign-in and the compose repos. */
 fun signOut(act: MainActivity) {
     val v = App.vault
+    v.repos = emptyList()
+    GitHub.forget()
     val api = App.api ?: Api(v.base ?: "", v.apiKey)
     val userId = v.userId
     val keyId = v.keyId
@@ -233,6 +235,11 @@ fun signOut(act: MainActivity) {
 }
 
 class SettingsScreen(act: MainActivity) : Screen(act) {
+    // Built again on return, so a repo that was just added or removed shows.
+    override fun hidden() {
+        view = null
+    }
+
     override fun build(): View {
         val v = App.vault
         val account = ctx.row(
@@ -275,6 +282,11 @@ class SettingsScreen(act: MainActivity) : Screen(act) {
             ctx.card(account, lock).lay(MATCH, WRAP, b = 20),
             ctx.heading("Portainer"),
             ctx.card(ctx.listRow(v.envName.ifEmpty { "Environment" }, host(v.base), note = if (v.version.isEmpty()) null else "Version ${v.version}", chevron = false)).lay(MATCH, WRAP, b = 20),
+            ctx.heading("Compose repos"),
+            ctx.card(
+                *v.repos.map { r -> ctx.listRow(r.slug, if (r.token.isEmpty()) "Public · ${r.branch}" else "Token saved · ${r.branch}") { act.go(RepoScreen(act, r)) } }.toTypedArray(),
+                ctx.listRow("Add a repo") { act.go(RepoScreen(act)) },
+            ).lay(MATCH, WRAP, b = 20),
             ctx.heading("Appearance"),
             seg.lay(MATCH, WRAP, b = 20),
             ctx.label("Stacks ${BuildConfig.VERSION_NAME}. Not made by or connected with Portainer.", 13f, Th.sub).apply { gravity = Gravity.CENTER }.lay(MATCH, WRAP, t = 4),

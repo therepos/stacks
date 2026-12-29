@@ -287,6 +287,8 @@ class Sheet(private val ctx: Context, title: String) {
             setBackgroundDrawable(ColorDrawable(0))
             setLayout(MATCH, MATCH)
             clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            @Suppress("DEPRECATION")
+            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
             // Before Android 15 the bar under the sheet has its own colour: match the sheet.
             @Suppress("DEPRECATION")
             navigationBarColor = Th.bg
@@ -295,6 +297,8 @@ class Sheet(private val ctx: Context, title: String) {
         }
     }
 
+    /** Runs when the sheet goes away, however that happens. */
+    fun onClose(f: () -> Unit): Sheet = apply { dialog.setOnDismissListener { f() } }
     fun add(v: View): Sheet = apply { body.addView(v) }
     fun show() = dialog.show()
     fun close() = dialog.dismiss()

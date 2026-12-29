@@ -69,6 +69,12 @@ stack_id() { api /api/stacks | python3 -c "import json,sys; print(next(s['Id'] f
 stack_field() { api "/api/stacks/$1" | python3 -c "import json,sys; print(json.load(sys.stdin).get('$2'))"; }
 keys_named_stacks() { api /api/users/1/tokens | python3 -c "import json,sys; print(sum(1 for t in json.load(sys.stdin) if t.get('description','').startswith('Stacks on')))"; }
 
+# Each walkthrough deploys these itself: remove what an earlier one left.
+for s in envdemo pasted; do
+  id=$(stack_id $s 2>/dev/null)
+  [ -n "$id" ] && curl -s -m 60 -X DELETE -H "Authorization: Bearer $JWT" "$P/api/stacks/$id?endpointId=$ENV" > /dev/null
+done
+
 sleep 30
 adb logcat -c
 adb uninstall $PKG > /dev/null 2>&1
@@ -223,6 +229,98 @@ result "attention_lists_failure: $(on_screen "Stopped with an error")"
 result "attention_names_container: $(on_screen "demo-bad-1")"
 shot 18_attention
 tap_exact "Stacks" 2
+
+# 9b. Deploy: add a repo, choose a compose file, variables filled from its .env
+REPO=${GITHUB_REPOSITORY:-therepos/stacks}
+BRANCH=${GITHUB_REF_NAME:-main}
+stack_env() { api "/api/stacks/$1" | python3 -c "import json,sys; print(json.dumps({v['name']:v['value'] for v in json.load(sys.stdin).get('Env') or []}, sort_keys=True))"; }
+tap_exact "Deploy" 3
+result "deploy_without_repo: $(on_screen "With a repo, compose files are listed here")"
+shot 18b_deploy_no_repo
+tap_exact "Add a repo" 2
+type_into "Repo address" "https://git.example.com/me/repo"
+tap_exact "Connect" 2
+result "deploy_other_host_refused: $(on_screen "Only repos on github.com")"
+type_into "Repo address" "https://github.com/$REPO-not-there"
+type_into "Branch" "$BRANCH"
+tap_exact "Connect" 2
+result "deploy_missing_repo_explained: $(wait_for "A private repo needs an access token" 30)"
+shot 18c_add_repo
+type_into "Repo address" "https://github.com/$REPO"
+tap_exact "Connect" 2
+result "deploy_lists_files: $(wait_for "envdemo.env found" 40)"
+result "deploy_marks_existing: $(on_screen "Already deployed")"
+shot 18d_choose_file
+# The same repo again, now with an access token: the way a private repo is read and deployed.
+back
+tap_on "Settings" 2
+tap_exact "$REPO" 2
+type_into "Access token" "not-a-real-token"
+tap_exact "Save" 2
+result "deploy_bad_token_explained: $(wait_for "did not accept the access token" 30)"
+type_into "Access token" "$REPO_TOKEN"
+tap_exact "Save" 2
+result "deploy_token_saved: $(wait_for "Token saved" 40)"
+shot 18e_settings_repo
+back
+tap_exact "Deploy" 3
+wait_for "envdemo.env found" 40
+tap_exact "envdemo" 3
+result "deploy_env_loaded: $(on_screen "Filled 2 from envdemo.env") $(on_screen "1 still needed. 1 optional.")"
+shot 18f_variables
+tap_exact "Deploy envdemo" 2
+result "deploy_warns_when_missing: $(on_screen "Not set: APP_SECRET")"
+tap_exact "Cancel" 2
+tap_exact "Import .env" 2
+result "deploy_import_offered: $(on_screen "Pick a .env file") $(on_screen "Copied KEY=value lines")"
+shot 18g_import
+tap_exact "Close" 2
+tap_exact "APP_SECRET" 2
+result "deploy_hint_shown: $(on_screen "From envdemo.env: Typed in by the test") $(on_screen "Generate")"
+type_into "Value" "typed-secret"
+shot 18h_edit_variable
+tap_exact "Save" 2
+result "deploy_nothing_missing: $(on_screen "Nothing more is needed")"
+tap_exact "Deploy envdemo" 2
+shot 18i_deploying
+result "deploy_finished: $(wait_for "Checked for 20 seconds" 180)"
+result "deploy_verdict: $(on_screen "1 running")"
+shot 18j_deployed
+result "deploy_env_reached_container: $(docker exec envdemo-app-1 sh -c 'echo "$APP_GREETING|$APP_MODE|$APP_SECRET|$APP_NOTE|"')"
+ENVDEMO=$(stack_id envdemo)
+WANT='{"APP_GREETING": "hello there", "APP_MODE": "fancy", "APP_SECRET": "typed-secret"}'
+result "deploy_env_in_portainer: $([ "$(stack_env "$ENVDEMO")" = "$WANT" ] && echo yes || echo no) $(stack_env "$ENVDEMO")"
+back
+result "deploy_back_to_stacks: $(wait_for "envdemo" 20) $(on_screen "Search stacks")"
+# Redeploy uses the access token Portainer kept.
+tap_exact "envdemo" 3
+E1=$(stack_field "$ENVDEMO" UpdateDate)
+tap_exact "Redeploy" 2
+tap_exact "Redeploy" 2
+result "deploy_then_redeploy: $(wait_for "Redeployed" 180)"
+E2=$(stack_field "$ENVDEMO" UpdateDate)
+result "deploy_then_redeploy_reached: $([ "$E1" != "$E2" ] && echo yes || echo no)"
+result "deploy_then_redeploy_kept_variables: $([ "$(stack_env "$ENVDEMO")" = "$WANT" ] && echo yes || echo no)"
+back
+back
+
+# 9c. Deploy a pasted compose file
+tap_exact "Deploy" 3
+tap_exact "Paste a compose file" 2
+type_into "Stack name" "demo"
+tap_exact "Continue" 2
+result "paste_name_taken: $(on_screen "already exists")"
+type_into "Stack name" "pasted"
+type_into "Compose text" "'{services:%s{one:%s{image:%s\"busybox:1.36\",command:%ssleep%s36000}}}'"
+shot 18k_paste
+tap_exact "Continue" 2
+result "paste_no_variables: $(on_screen "No variables needed")"
+tap_exact "Deploy pasted" 2
+tap_exact "Deploy" 2
+result "paste_finished: $(wait_for "Checked for 20 seconds" 180)"
+result "paste_running: $(docker inspect -f '{{.State.Running}}' pasted-one-1)"
+shot 18l_pasted
+tap_on "Back to stacks" 3
 
 # 10. Settings, dark, sign out
 tap_on "Settings" 2

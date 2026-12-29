@@ -23,7 +23,7 @@ private fun Screen.copy(what: String, text: String) {
 }
 
 /** A row in a sheet: round icon, title, one line of help. */
-private fun Screen.actionRow(iconRes: Int, title: String, help: String, onTap: () -> Unit): View = ctx.row(
+fun Screen.actionRow(iconRes: Int, title: String, help: String, onTap: () -> Unit): View = ctx.row(
     FrameLayout(ctx).apply {
         background = shape(Th.chip, ctx.dp(20).toFloat())
         addView(ctx.icon(iconRes, Th.text, 18), FrameLayout.LayoutParams(ctx.dp(18), ctx.dp(18), Gravity.CENTER))
@@ -36,7 +36,7 @@ private fun Screen.actionRow(iconRes: Int, title: String, help: String, onTap: (
 }
 
 /** Asks before doing something, in a sheet with Cancel and one filled button. */
-private fun Screen.confirm(title: String, text: String, action: String, iconRes: Int, onYes: () -> Unit) {
+fun Screen.confirm(title: String, text: String, action: String, iconRes: Int, onYes: () -> Unit) {
     val sheet = Sheet(ctx, title)
     sheet.add(ctx.label(text, 15f, Th.sub).lay(MATCH, WRAP, b = 18))
     sheet.add(ctx.row(
@@ -94,7 +94,7 @@ fun Screen.askRedeploy(stack: Stack) {
         ctx.button("Cancel") { sheet.close() }.lay(0, 48, 1f, r = 10),
         ctx.button("Redeploy", R.drawable.ic_up, primary = true) {
             sheet.close()
-            act.go(DeployScreen(act, stack, pull, prune))
+            act.go(DeployScreen(act, redeployJob(stack, pull, prune)))
         }.lay(0, 48, 1f),
     ))
     sheet.show()
@@ -490,8 +490,16 @@ class ComposeScreen(act: MainActivity, private val stack: Stack) : Screen(act) {
     }
 }
 
-/** Redeploys and reports only what the app can really see: sent, Portainer done, still up. */
-class DeployScreen(act: MainActivity, private val stack: Stack, private val pull: Boolean, private val prune: Boolean) : Screen(act) {
+/** One deploy to run and watch: a new stack, or an existing one again. */
+class DeployJob(val name: String, val isNew: Boolean, val sent: String, val run: (Api) -> Unit)
+
+fun redeployJob(stack: Stack, pull: Boolean, prune: Boolean): DeployJob {
+    val sent = listOfNotNull(if (pull) "newest images" else null, if (stack.git != null) "latest compose file" else "saved compose file", if (prune) "prune" else null).joinToString(", ")
+    return DeployJob(stack.name, false, sent.replaceFirstChar { it.uppercase() }) { it.redeploy(stack, pull, prune) }
+}
+
+/** Deploys and reports only what the app can really see: sent, Portainer done, still up. */
+class DeployScreen(act: MainActivity, private val job: DeployJob) : Screen(act) {
     private var step = 1          // 1 Portainer working, 2 watching, 3 finished
     private var error: String? = null
     private var verdict: Summary? = null
@@ -508,6 +516,13 @@ class DeployScreen(act: MainActivity, private val stack: Stack, private val pull
         if (!started) deploy()
     }
 
+    // The variables page behind a new deploy has done its work, unless the deploy failed.
+    override fun onBack(): Boolean {
+        if (!job.isNew || error != null) return false
+        act.home()
+        return true
+    }
+
     private fun deploy() {
         started = true
         step = 1
@@ -516,7 +531,7 @@ class DeployScreen(act: MainActivity, private val stack: Stack, private val pull
         fill()
         val api = App.api ?: return
         // Not tied to this page: the deploy and the check carry on if the person leaves.
-        Bg.run({ api.redeploy(stack, pull, prune) }) { r ->
+        Bg.run({ job.run(api) }) { r ->
             error = r.exceptionOrNull()?.plain()
             if (error != null) {
                 Bg.run({ App.load() }) { if (alive) fill() }
@@ -533,7 +548,7 @@ class DeployScreen(act: MainActivity, private val stack: Stack, private val pull
     private fun watch(round: Int) {
         Bg.run({ App.load() }) { r ->
             val snap = r.getOrNull()
-            val fresh = snap?.stacks?.firstOrNull { it.name == stack.name }
+            val fresh = snap?.stacks?.firstOrNull { it.name.equals(job.name, true) }
             val sum = if (snap != null && fresh != null) Rules.summary(fresh, snap.of(fresh)) else null
             if (round >= 4) {
                 verdict = sum ?: Summary("Could not check", Tone.OFF)
@@ -572,21 +587,21 @@ class DeployScreen(act: MainActivity, private val stack: Stack, private val pull
         box.addView(topBar())
         val failed = error != null
         val snap = App.snap
-        val now = snap?.stacks?.firstOrNull { it.name == stack.name }?.let { Rules.summary(it, snap.of(it)) }
+        val now = snap?.stacks?.firstOrNull { it.name.equals(job.name, true) }?.let { Rules.summary(it, snap.of(it)) }
         box.addView(ctx.title(when {
-            failed -> "Redeploy did not finish"
-            step == 3 -> "Redeployed"
-            else -> "Redeploying ${stack.name}"
+            failed -> if (job.isNew) "Deploy did not finish" else "Redeploy did not finish"
+            step == 3 -> if (job.isNew) "Deployed" else "Redeployed"
+            else -> if (job.isNew) "Deploying ${job.name}" else "Redeploying ${job.name}"
         }))
         box.addView(ctx.label(when {
-            failed -> "Right now ${stack.name} shows: ${now?.text ?: "unknown"}."
+            failed && job.isNew && now == null -> "${job.name} was not added to Portainer."
+            failed -> "Right now ${job.name} shows: ${now?.text ?: "unknown"}."
             step == 3 -> "Checked for 20 seconds after Portainer finished."
             else -> "Safe to leave this screen. It carries on by itself."
         }, 14f, Th.sub).lay(MATCH, WRAP, t = 4, b = 10))
 
-        val what = listOfNotNull(if (pull) "newest images" else null, if (stack.git != null) "latest compose file" else "saved compose file", if (prune) "prune" else null).joinToString(", ")
         box.addView(ctx.card(
-            stepRow(0, "Sent to Portainer", what.replaceFirstChar { it.uppercase() }),
+            stepRow(0, "Sent to Portainer", job.sent),
             stepRow(if (failed) 3 else if (step == 1) 1 else 0, when { failed -> "Portainer stopped with an error"; step == 1 -> "Portainer is working on it"; else -> "Portainer finished" }, when { failed -> ""; step == 1 -> "Downloading images and recreating containers. Often under a minute."; else -> "It reported no errors." }),
             if (failed) null else stepRow(when (step) { 1 -> 2; 2 -> 1; else -> if (verdict?.tone == Tone.OK) 0 else 3 }, "Check that it stays up", verdict?.text ?: "Watches the containers for 20 seconds"),
         ).apply { pad(14, 0, 14, 0) })
@@ -605,7 +620,7 @@ class DeployScreen(act: MainActivity, private val stack: Stack, private val pull
                 ctx.button("Copy error", R.drawable.ic_copy) { copy("Error", said) }.lay(0, 48, 1f),
             ))
         } else {
-            box.addView(ctx.button("Back to the stack", R.drawable.ic_layers) { act.back() }.lay(MATCH, 48, t = 18))
+            box.addView(ctx.button(if (job.isNew) "Back to stacks" else "Back to the stack", R.drawable.ic_layers) { act.back() }.lay(MATCH, 48, t = 18))
         }
     }
 }

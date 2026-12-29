@@ -55,9 +55,23 @@ class Vault(ctx: Context) {
         get() = prefs.getString("key", null)?.let { open(it) }
         set(v) = prefs.edit().putString("key", v?.let { seal(it) }).apply()
 
+    /** The compose repos, encrypted as a whole because they can carry an access token. */
+    var repos: List<Repo>
+        get() = try {
+            val a = org.json.JSONArray(prefs.getString("repos", null)?.let { open(it) } ?: "[]")
+            (0 until a.length()).map { a.getJSONObject(it) }.map { Repo(it.getString("slug"), it.getString("branch"), it.optString("token")) }
+        } catch (e: org.json.JSONException) {
+            emptyList()
+        }
+        set(v) {
+            val a = org.json.JSONArray()
+            v.forEach { a.put(org.json.JSONObject().put("slug", it.slug).put("branch", it.branch).put("token", it.token)) }
+            prefs.edit().putString("repos", if (v.isEmpty()) null else seal(a.toString())).apply()
+        }
+
     val signedIn get() = base != null && prefs.contains("key") && prefs.getString("key", null) != null
 
-    /** Forgets the sign-in but keeps the address and the display choices. */
+    /** Forgets the sign-in but keeps the address, the display choices and the compose repos. */
     fun signOut() {
         prefs.edit().remove("key").remove("keyId").remove("userId").remove("envId").remove("envName").remove("recent").apply()
     }

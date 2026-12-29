@@ -1,0 +1,11 @@
+# Used only by the automated test: the app deploys this file and fills it from envdemo.env.
+services:
+  app:
+    image: busybox:1.36
+    command: sh -c 'while true; do sleep 3; done'
+    environment:
+      APP_GREETING: ${APP_GREETING}
+      APP_MODE: ${APP_MODE:-plain}
+      APP_SECRET: ${APP_SECRET}  # hint: random
+      APP_NOTE: ${APP_NOTE:-}
+    restart: unless-stopped

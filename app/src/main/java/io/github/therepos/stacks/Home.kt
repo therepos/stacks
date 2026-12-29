@@ -59,6 +59,11 @@ class HomeScreen(act: MainActivity) : Screen(act) {
         )
     }
 
+    fun showStacks() {
+        tab = 0
+        filter = 0
+    }
+
     override fun shown() {
         fill()
         refresh()
@@ -180,7 +185,7 @@ class HomeScreen(act: MainActivity) : Screen(act) {
             body.addView(ctx.heading("All stacks"))
         }
         if (shown.isEmpty()) {
-            body.addView(ctx.label(if (snap.stacks.isEmpty()) "No stacks on this Portainer yet." else "Nothing matches.", 15f, Th.sub).pad(6, 8, 6, 8))
+            body.addView(ctx.label(if (snap.stacks.isEmpty()) "No stacks on this Portainer yet. Deploy adds one." else "Nothing matches.", 15f, Th.sub).pad(6, 8, 6, 8))
         } else {
             body.addView(ctx.card(*shown.map { row(it) }.toTypedArray()))
         }
@@ -257,7 +262,7 @@ class HomeScreen(act: MainActivity) : Screen(act) {
 
     private fun bar(problemCount: Int) {
         nav.removeAllViews()
-        val items = listOf(Triple("Stacks", R.drawable.ic_layers, 0), Triple("Containers", R.drawable.ic_box, 1), Triple("Attention", R.drawable.ic_bell, 2))
+        val items = listOf(Triple("Stacks", R.drawable.ic_layers, 0), Triple("Containers", R.drawable.ic_box, 1), Triple("Attention", R.drawable.ic_bell, 2), Triple("Deploy", R.drawable.ic_up, 3))
         items.forEach { (name, iconRes, index) ->
             val on = tab == index
             val pillBox = FrameLayout(ctx).apply {
@@ -277,7 +282,7 @@ class HomeScreen(act: MainActivity) : Screen(act) {
                 contentDescription = if (index == 2 && problemCount > 0) "$name, $problemCount" else name
                 isSelected = on
                 tap(0) {
-                    if (tab != index) {
+                    if (index == 3) act.go(NewScreen(act)) else if (tab != index) {
                         tab = index
                         filter = 0
                         query = ""

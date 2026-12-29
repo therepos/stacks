@@ -124,14 +124,33 @@ class Api(val base: String, var apiKey: String? = null, var jwt: String? = null)
         call("POST", "/api/stacks/${stack.id}/$action?endpointId=${stack.endpointId}", readMs = 300_000)
     }
 
+    private fun json(env: List<EnvVar>) = JSONArray().also { a ->
+        env.forEach { a.put(JSONObject().put("name", it.name).put("value", it.value)) }
+    }
+
+    /** Makes a new stack that Portainer fetches from the repo, so Redeploy later gets the newest file. */
+    fun deployFromRepo(env: Int, name: String, repo: Repo, path: String, vars: List<EnvVar>) {
+        val body = JSONObject().put("name", name).put("env", json(vars))
+            .put("repositoryURL", repo.url)
+            .put("repositoryReferenceName", "refs/heads/${repo.branch}")
+            .put("composeFile", path)
+            .put("repositoryAuthentication", repo.token.isNotEmpty())
+        if (repo.token.isNotEmpty()) body.put("repositoryUsername", repo.slug.substringBefore('/')).put("repositoryPassword", repo.token)
+        call("POST", "/api/stacks/create/standalone/repository?endpointId=$env", body.toString(), readMs = 900_000)
+    }
+
+    /** Makes a new stack from pasted text, which Portainer keeps. */
+    fun deployText(env: Int, name: String, text: String, vars: List<EnvVar>) {
+        val body = JSONObject().put("name", name).put("env", json(vars)).put("stackFileContent", text)
+        call("POST", "/api/stacks/create/standalone/string?endpointId=$env", body.toString(), readMs = 900_000)
+    }
+
     /**
      * Deploys the stack again. A stack made from a Git repository pulls its latest compose file;
      * any other stack reuses the file Portainer holds. Variables are sent back unchanged.
      */
     fun redeploy(stack: Stack, pullImages: Boolean, prune: Boolean) {
-        val env = JSONArray()
-        stack.env.forEach { env.put(JSONObject().put("name", it.name).put("value", it.value)) }
-        val body = JSONObject().put("env", env).put("prune", prune).put("pullImage", pullImages)
+        val body = JSONObject().put("env", json(stack.env)).put("prune", prune).put("pullImage", pullImages)
         if (stack.git != null) {
             body.put("repositoryReferenceName", stack.git.ref)
             body.put("repositoryAuthentication", stack.git.auth)

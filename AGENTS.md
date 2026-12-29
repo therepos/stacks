@@ -20,13 +20,18 @@ Android 16. The repo is public but the app is early.
 - `app/src/main/java/io/github/therepos/stacks/`
   - `Model.kt`: what Portainer and Docker report (`Parse`) and every decision made from it (`Rules`):
     stack summaries, what counts as a problem, log splitting, address clean-up. Pure, unit-tested.
+  - `Compose.kt`: reads compose files and `.env` files, pairs them, decides which variables are needed,
+    optional or prefilled. Pure, unit-tested in `ComposeTest.kt`.
+  - `GitHub.kt`: downloads a compose repo as one zip (one call, so no hourly limit problem). Its errors
+    carry code 0: a 401 would look like Portainer's sign-in expiring.
   - `Api.kt`: every call to Portainer. Blocking; always called through `Bg` or `Screen.load`.
   - `Vault.kt`: what is remembered. The Portainer key is encrypted with an Android Keystore key.
   - `Ui.kt`: colours (`Th`), background work (`Bg`) and the small view toolkit. No XML layouts:
     every screen is built in Kotlin.
   - `MainActivity.kt`: the one activity, the pile of `Screen`s, Back, light/dark, the unlock rule.
   - `Entry.kt` (address, sign-in, unlock, settings), `Home.kt` (the three lists),
-    `Detail.kt` (stack, container, logs, variables, compose file, redeploy, the sheets).
+    `Detail.kt` (stack, container, logs, variables, compose file, deploy progress, the sheets),
+    `New.kt` (new deploy: choose a file, add a repo, paste, fill variables).
 - `ci/`: `portainer_up.py` starts a real Portainer with test stacks on the build machine;
   `emulator-test.sh` walks the app through it; `check-results.py` is the pass/fail gate;
   `fixtures/` holds the two test compose files (one is deployed by Portainer from this repo).
@@ -53,7 +58,13 @@ Android 16. The repo is public but the app is early.
 
 ## Rules
 
-- The app talks only to the Portainer address the person entered: `PRIVACY.md` promises this.
+- The app talks only to the Portainer address the person entered and, once a compose repo is added, to
+  GitHub: `PRIVACY.md` promises this.
+- Compose repo standard (the owner's `therepos/docker` follows it): `<app>-compose.yml` with `<app>.env`
+  in the same folder. An empty value, `${X}` or `<...>` in the `.env` means "to be typed in"; a comment
+  starting "Optional" makes it optional; `# hint: random` offers Generate. Variables the compose file
+  does not use are left out, unless it reads `stack.env`.
+- The repo's access token is stored encrypted and passed to Portainer when deploying, never logged.
   A change to permissions or to what is stored updates `PRIVACY.md` in the same commit.
 - Never store the password. Never log or show the Portainer key.
 - Do not use the name or logo of Portainer in the app's name or icon; say "not connected with
@@ -77,9 +88,9 @@ Android 16. The repo is public but the app is early.
 - Phase 1 built: address, sign in (password or access token), unlock, stacks, containers,
   attention, stack and container pages, restart, stop/start, redeploy (Git and pasted stacks),
   logs, read-only variables and compose file, settings, light and dark.
-- Not built: editing variables, new deployments, compose repositories, alerts (phases 2 and 3 in
-  the mocks). The Deploy tab is left out until then.
-- Both walkthroughs pass (45 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
+- New deployments built: compose repos (GitHub only), prefilled variables, pasted compose files.
+- Not built: editing variables of a running stack, alerts (phases 2 and 3 in the mocks).
+- Both walkthroughs pass (69 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
   the owner's phone or his Portainer.
 - First release: `v0.1.13`, signed with the Stacks key (its own, not the Cues one; SHA-256 starts `F0:88:A5:3A`).
   `io.github.therepos.stacks` is registered with that key in the owner's Android Developer Console (in review on

@@ -8,14 +8,16 @@ containers, restart, redeploy, read logs, and spot what needs attention.
 - Signs in with your own Portainer address and login. No extra server to host.
 - Your password is never stored. Portainer gives the app its own key, kept encrypted on the phone,
   and sign out removes that key from Portainer again.
-- Talks only to your Portainer. No ads, no analytics, no other servers.
+- Talks only to your Portainer, and to GitHub if you add a repo of compose files. No ads, no
+  analytics, no other servers.
+- Deploys from that repo: `app-compose.yml` is listed, and `app.env` next to it fills in the variables.
 
 Stacks is not made by, endorsed by or connected with Portainer.
 
 ## Phases
 
-1. Sign in, stacks, containers, attention, restart, redeploy, logs. *(this one)*
-2. Editing variables, new deployments from a compose repository.
+1. Sign in, stacks, containers, attention, restart, redeploy, logs. *(done)*
+2. New deployments from a compose repository *(done)*, editing variables of a running stack.
 3. Alerts when something stops.
 
 by therepos
