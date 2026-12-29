@@ -34,7 +34,7 @@ Android 16. The repo is public but the app is early.
     `New.kt` (new deploy: choose a file, add a repo, paste, fill variables).
 - `ci/`: `portainer_up.py` starts a real Portainer with test stacks on the build machine;
   `emulator-test.sh` walks the app through it; `check-results.py` is the pass/fail gate;
-  `fixtures/` holds the two test compose files (one is deployed by Portainer from this repo).
+  `fixtures/` holds the test compose files (`envdemo` with its `.env` is what the app deploys).
 - The mocks the app follows: https://claude.ai/artifact/Uro6qmrYZE1xfVBXQoCFh6 (owner's account).
 
 ## Build and release
@@ -60,12 +60,12 @@ Android 16. The repo is public but the app is early.
 
 - The app talks only to the Portainer address the person entered and, once a compose repo is added, to
   GitHub: `PRIVACY.md` promises this.
+  A change to permissions or to what is stored updates `PRIVACY.md` in the same commit.
 - Compose repo standard (the owner's `therepos/docker` follows it): `<app>-compose.yml` with `<app>.env`
   in the same folder. An empty value, `${X}` or `<...>` in the `.env` means "to be typed in"; a comment
   starting "Optional" makes it optional; `# hint: random` offers Generate. Variables the compose file
   does not use are left out, unless it reads `stack.env`.
 - The repo's access token is stored encrypted and passed to Portainer when deploying, never logged.
-  A change to permissions or to what is stored updates `PRIVACY.md` in the same commit.
 - Never store the password. Never log or show the Portainer key.
 - Do not use the name or logo of Portainer in the app's name or icon; say "not connected with
   Portainer" where the app describes itself.
