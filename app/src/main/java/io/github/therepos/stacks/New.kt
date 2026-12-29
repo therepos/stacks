@@ -159,22 +159,21 @@ class RepoScreen(act: MainActivity, private val old: Repo? = null) : Screen(act)
                 }.onFailure { error.say(it.plain()) }
             }
         }
-        return ctx.page(ctx.col(
+        // The button and the reason stay above the keyboard, which covers the lower half while typing.
+        return ctx.pageWithButton(ctx.col(
             topBar(if (old == null) "Add a repo" else "Compose repo"),
             address.view,
             branch.view.lay(MATCH, WRAP, t = 14),
             token.view.lay(MATCH, WRAP, t = 14),
             ctx.note("One token, entered once", "Lists the compose files, and is passed to Portainer on each deploy so it can fetch them. Nothing to set up in Portainer.").lay(MATCH, WRAP, t = 14),
             ctx.note("Prefilled variables", "Keep app.env next to app-compose.yml and its values are prefilled.").lay(MATCH, WRAP, t = 14),
-            error.lay(MATCH, WRAP, t = 14),
-            go.lay(MATCH, 48, t = 14),
             if (old == null) null else ctx.button("Remove", R.drawable.ic_close) {
                 confirm("Remove ${old.slug}?", "Its compose files are no longer listed and the saved token is deleted from this phone. Stacks already deployed stay as they are.", "Remove", R.drawable.ic_close) {
                     App.vault.repos = App.vault.repos.filter { it.key != old.key }
                     act.back()
                 }
-            }.lay(MATCH, 48, t = 10),
-        ))
+            }.lay(MATCH, 48, t = 14),
+        ), ctx.col(error.lay(MATCH, WRAP, b = 10), go.lay(MATCH, 48)))
     }
 }
 
@@ -206,9 +205,8 @@ class PasteScreen(act: MainActivity) : Screen(act) {
                     val s = ctx.clipboard()
                     if (s.isBlank()) ctx.toast("The clipboard is empty.") else text.setText(s)
                 }.lay(MATCH, 48, t = 10),
-                error.lay(MATCH, WRAP, t = 12),
             ),
-            ctx.row(ctx.button("Continue", R.drawable.ic_chevron, primary = true) {
+            ctx.col(error.lay(MATCH, WRAP, b = 10), ctx.button("Continue", R.drawable.ic_chevron, primary = true) {
                 val app = Compose.stackName(name.value)
                 val body = text.text.toString()
                 val taken = App.snap?.stacks?.any { it.name.equals(app, true) } == true
@@ -220,7 +218,7 @@ class PasteScreen(act: MainActivity) : Screen(act) {
                 }
                 error.say(why)
                 if (why == null) act.go(FillScreen(act, ComposeFile(app, "", body, null), null))
-            }.lay(0, 48, 1f)),
+            }.lay(MATCH, 48)),
         )
     }
 }
