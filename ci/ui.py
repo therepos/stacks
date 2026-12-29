@@ -6,6 +6,7 @@
   ui.py exact <needle>         the same, but the whole text or description must equal <needle>;
                                a tappable match (a button) wins over plain text (a page title)
   ui.py field <name>           print "x y" for the text box with that name
+  ui.py dots <name>            print how many letters the text box with that name holds
   ui.py edges <name>           print the smallest left and top coordinate in the saved dump <name>
 """
 import os
@@ -64,6 +65,12 @@ def main():
         except (OSError, ValueError):
             print("none none")
         return 0
+    if cmd == "dots":
+        for n in nodes(data):
+            if "EditText" in (n.get("class") or "") and arg.lower() == (n.get("content-desc") or "").strip().lower():
+                print(len(n.get("text") or ""))
+                return 0
+        return 1
     if cmd in ("center", "exact", "field"):
         hits = []
         for n in nodes(data):

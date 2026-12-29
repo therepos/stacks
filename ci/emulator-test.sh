@@ -63,6 +63,20 @@ type_into() {
   adb shell input text "$2"
   sleep 1
 }
+# type_secret "<field name>" "<text>": the keyboard drops letters of a long text, so it goes in pieces
+# and the dots on screen are counted. Never logs the text.
+type_secret() {
+  local try i got
+  for try in 1 2 3; do
+    type_into "$1" "" || return 1
+    [ $try -gt 1 ] && adb shell input keyevent $(printf '67 %.0s' $(seq 1 ${#2}))
+    for ((i = 0; i < ${#2}; i += 25)); do adb shell input text "${2:i:25}"; sleep 0.5; done
+    got=$(python3 ci/ui.py dots "$1")
+    log "typed a secret into '$1': $got of ${#2} letters"
+    [ "$got" = "${#2}" ] && return 0
+  done
+  return 1
+}
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
 result() { echo "$1" | tee -a "$OUT/results.txt"; }
 stack_id() { api /api/stacks | python3 -c "import json,sys; print(next(s['Id'] for s in json.load(sys.stdin) if s['Name']=='$1'))"; }
@@ -258,10 +272,14 @@ tap_exact "$REPO" 2
 type_into "Access token" "not-a-real-token"
 tap_exact "Save" 2
 result "deploy_bad_token_explained: $(wait_for "did not accept the access token" 30)"
-type_into "Access token" "$REPO_TOKEN"
+log "GitHub's own answer for this token: $(curl -s -L -m 60 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $REPO_TOKEN" "https://api.github.com/repos/$REPO/zipball/refs/heads/$BRANCH")"
+type_secret "Access token" "$REPO_TOKEN"
 tap_exact "Save" 2
-result "deploy_token_saved: $(wait_for "Token saved" 40)"
+SAVED=$(wait_for "Token saved" 40)
+result "deploy_token_saved: $SAVED"
 shot 18e_settings_repo
+# Not saved: leave the page, so the rest still runs with the public repo.
+[ "$SAVED" = yes ] || back
 back
 tap_exact "Deploy" 3
 wait_for "envdemo.env found" 40
