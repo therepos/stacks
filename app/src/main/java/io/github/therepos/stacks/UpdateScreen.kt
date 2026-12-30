@@ -155,8 +155,8 @@ class UpdateScreen(act: MainActivity) : Screen(act) {
                 background = shape(Th.card, ctx.dp(16).toFloat(), Th.line, ctx.dp(1))
                 pad(14, 12, 14, 12)
             }.lay(MATCH, WRAP, t = 14))
-            box.addView(ctx.label("Nothing was lost. Try again later, or when a newer version is out.", 14f, Th.sub).pad(2, 14, 2, 0))
         }
+        if (s.phase == UpdateState.Phase.BACK) box.addView(ctx.label("Nothing was lost. Try again later, or when a newer version is out.", 14f, Th.sub).pad(2, 14, 2, 0))
         val failed = s.phase == UpdateState.Phase.BACK || s.phase == UpdateState.Phase.UNCHANGED
         if (failed) box.addView(ctx.row(
             ctx.button("Try again", R.drawable.ic_restart, primary = true) { Updates.start(resume = false) }.lay(0, 48, 1f, r = 10),

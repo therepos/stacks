@@ -45,7 +45,7 @@ class SwapTest {
         listOf("Hostname", "Entrypoint", "WorkingDir").forEach { assertFalse(it, c.has(it)) }
         assertEquals("""["-H","unix:///var/run/docker.sock"]""", c.getJSONArray("Cmd").toString().replace("\\/", "/"))
         assertEquals("""["TZ=Asia/Singapore"]""", c.getJSONArray("Env").toString().replace("\\/", "/"))
-        assertEquals(setOf("mine"), c.getJSONObject("Labels").keySet())
+        assertEquals(setOf("mine"), c.getJSONObject("Labels").keys().asSequence().toSet())
         val host = c.getJSONObject("HostConfig")
         assertEquals("always", host.getJSONObject("RestartPolicy").getString("Name"))
         assertEquals("9443", host.getJSONObject("PortBindings").getJSONArray("9443/tcp").getJSONObject(0).getString("HostPort"))
