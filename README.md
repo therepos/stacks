@@ -10,6 +10,8 @@ containers, restart, redeploy, read logs, and spot what needs attention.
   and sign out removes that key from Portainer again.
 - Talks only to your Portainer, and to GitHub if you add a repo of compose files. No ads, no
   analytics, no other servers.
+- Updates Portainer itself from Settings: its data is copied first, and the old version comes back if the
+  new one does not start.
 - Deploys from that repo: `app-compose.yml` is listed, and `app.env` next to it fills in the variables.
 
 Stacks is not made by, endorsed by or connected with Portainer.

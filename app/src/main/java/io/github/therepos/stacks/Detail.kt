@@ -17,7 +17,7 @@ import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 
-private fun Screen.copy(what: String, text: String) {
+fun Screen.copy(what: String, text: String) {
     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(what, text))
     ctx.toast("$what copied")
 }
@@ -498,6 +498,29 @@ fun redeployJob(stack: Stack, pull: Boolean, prune: Boolean): DeployJob {
     return DeployJob(stack.name, false, sent.replaceFirstChar { it.uppercase() }) { it.redeploy(stack, pull, prune) }
 }
 
+/** One step of something long. state: 0 done, 1 busy, 2 still to come, 3 failed. */
+fun Screen.stepRow(state: Int, title: String, help: String): View {
+    val mark: View = when (state) {
+        0 -> FrameLayout(ctx).apply {
+            background = shape(Th.okBg, ctx.dp(16).toFloat())
+            addView(ctx.icon(R.drawable.ic_check, Th.ok, 18), FrameLayout.LayoutParams(ctx.dp(18), ctx.dp(18), Gravity.CENTER))
+        }
+        1 -> ProgressBar(ctx)
+        3 -> FrameLayout(ctx).apply {
+            background = shape(Th.badBg, ctx.dp(16).toFloat())
+            addView(ctx.icon(R.drawable.ic_close, Th.bad, 18), FrameLayout.LayoutParams(ctx.dp(18), ctx.dp(18), Gravity.CENTER))
+        }
+        else -> View(ctx).apply { background = shape(0, ctx.dp(16).toFloat(), Th.line, ctx.dp(2)) }
+    }
+    return ctx.row(
+        mark.lay(32, 32, r = 14),
+        ctx.col(
+            ctx.label(title, 16f, if (state == 2) Th.sub else Th.text, bold = true),
+            if (help.isEmpty()) null else ctx.label(help, 14f, Th.sub).lay(t = 2),
+        ).lay(0, WRAP, 1f),
+    ).apply { pad(0, 14, 0, 14) }
+}
+
 /** Deploys and reports only what the app can really see: sent, Portainer done, still up. */
 class DeployScreen(act: MainActivity, private val job: DeployJob) : Screen(act) {
     private var step = 1          // 1 Portainer working, 2 watching, 3 finished
@@ -558,28 +581,6 @@ class DeployScreen(act: MainActivity, private val job: DeployJob) : Screen(act) 
                 Bg.later(5_000) { watch(round + 1) }
             }
         }
-    }
-
-    private fun stepRow(state: Int, title: String, help: String): View {
-        val mark: View = when (state) {
-            0 -> FrameLayout(ctx).apply {
-                background = shape(Th.okBg, ctx.dp(16).toFloat())
-                addView(ctx.icon(R.drawable.ic_check, Th.ok, 18), FrameLayout.LayoutParams(ctx.dp(18), ctx.dp(18), Gravity.CENTER))
-            }
-            1 -> ProgressBar(ctx)
-            3 -> FrameLayout(ctx).apply {
-                background = shape(Th.badBg, ctx.dp(16).toFloat())
-                addView(ctx.icon(R.drawable.ic_close, Th.bad, 18), FrameLayout.LayoutParams(ctx.dp(18), ctx.dp(18), Gravity.CENTER))
-            }
-            else -> View(ctx).apply { background = shape(0, ctx.dp(16).toFloat(), Th.line, ctx.dp(2)) }
-        }
-        return ctx.row(
-            mark.lay(32, 32, r = 14),
-            ctx.col(
-                ctx.label(title, 16f, if (state == 2) Th.sub else Th.text, bold = true),
-                if (help.isEmpty()) null else ctx.label(help, 14f, Th.sub).lay(t = 2),
-            ).lay(0, WRAP, 1f),
-        ).apply { pad(0, 14, 0, 14) }
     }
 
     private fun fill() {

@@ -378,6 +378,46 @@ sleep 15
 tap_exact "Try again" 2
 result "recovers_when_back: $(wait_for "demo" 40)"
 
+# 13. Update Portainer from Settings: first a new version that breaks, then a good one
+log "$(bash ci/update-stage.sh begin 2>&1 | tail -3)"
+log "$(bash ci/update-stage.sh broken 2>&1 | tail -3)"
+adb shell pm clear $PKG > /dev/null
+adb shell am start -W -n $PKG/.MainActivity >> "$OUT/steps.txt" 2>&1
+sleep 4
+type_into "Portainer address" "$APP_ADDRESS"
+tap_exact "Continue" 2
+wait_for "Use the Portainer username" 30
+type_into "Username" "admin"
+type_into "Password" "$PASSWORD"
+tap_exact "Sign in" 2
+wait_for "Search stacks" 40
+tap_on "Settings" 2
+result "update_offered: $(wait_for "Update available" 40) $(on_screen "2.39.9 now")"
+shot 25_update_available
+BEFORE=$(docker inspect -f '{{.Id}}' portainer)
+tap_exact "Update available" 2
+result "update_asks_first: $(on_screen "Copy made first")"
+shot 26_update_sheet
+tap_exact "Update" 1
+shot 27_updating
+result "update_failure_goes_back: $(wait_for "Portainer is back on 2.39.9" 240)"
+result "update_failure_explained: $(on_screen "cannot open the database")"
+shot 28_update_failed
+result "update_failure_kept_portainer: $([ "$BEFORE" = "$(docker inspect -f '{{.Id}}' portainer)" ] && echo yes || echo no) $(curl -s $P/api/system/status)"
+log "$(bash ci/update-stage.sh good 2>&1 | tail -3)"
+tap_exact "Try again" 2
+result "update_finished: $(wait_for "is running." 240)"
+shot 29_updated
+result "update_new_version: $(curl -s $P/api/system/status | python3 -c "import json,sys; v=json.load(sys.stdin)['Version']; print('yes' if v != '2.39.9' else 'no', v)")"
+result "update_restart_policy_kept: $(docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' portainer)"
+result "update_left_nothing_behind: $(docker ps -a --format '{{.Names}}' | grep -c '^stacks-portainer')"
+back
+result "update_now_current: $(wait_for "Up to date" 40)"
+shot 30_up_to_date
+back
+result "update_still_signed_in: $(wait_for "Search stacks" 30) $(wait_for "keep" 20)"
+log "$(bash ci/update-stage.sh end 2>&1 | tail -3)"
+
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
 result "crashes: $(grep -c "Process: $PKG" "$OUT/logcat.txt")"
 grep -B2 -A30 "Process: $PKG" "$OUT/logcat.txt" > "$OUT/crashes.txt" 2>/dev/null

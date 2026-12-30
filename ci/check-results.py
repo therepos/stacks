@@ -71,6 +71,17 @@ EXPECT = {
     "stays_signed_in_after_reopen": "yes",
     "offline_explained": "yes",
     "recovers_when_back": "yes",
+    "update_offered": "yes yes",
+    "update_asks_first": "yes",
+    "update_failure_goes_back": "yes",
+    "update_failure_explained": "yes",
+    "update_failure_kept_portainer": "yes",
+    "update_finished": "yes",
+    "update_new_version": "yes",
+    "update_restart_policy_kept": "always",
+    "update_left_nothing_behind": "0",
+    "update_now_current": "yes",
+    "update_still_signed_in": "yes yes",
     "crashes": "0",
 }
 

@@ -30,7 +30,7 @@ private fun Context.bullet(iconRes: Int): View = FrameLayout(this).apply {
     addView(icon(iconRes, Th.text, 18), FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER))
 }.lay(36, 36, r = 12)
 
-private fun Context.note(title: String, text: String): View = col(
+fun Context.note(title: String, text: String): View = col(
     label(title, 14f, Th.text, bold = true),
     label(text, 14f, Th.sub).lay(t = 4),
 ).apply { background = shape(Th.soft, dp(16).toFloat()); pad(16, 14, 16, 14) }

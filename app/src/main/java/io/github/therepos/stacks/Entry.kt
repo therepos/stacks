@@ -224,6 +224,7 @@ fun signOut(act: MainActivity) {
     val v = App.vault
     v.repos = emptyList()
     GitHub.forget()
+    Updates.forget()
     val api = App.api ?: Api(v.base ?: "", v.apiKey)
     val userId = v.userId
     val keyId = v.keyId
@@ -238,9 +239,30 @@ class SettingsScreen(act: MainActivity) : Screen(act) {
     // Built again on return, so a repo that was just added or removed shows.
     override fun hidden() {
         view = null
+        Updates.watcher = null
+    }
+
+    override fun shown() {
+        Updates.watcher = { if (alive) showUpdate() }
+        showUpdate()
+        if (Updates.running || (Updates.check != null && !Updates.stale)) return
+        val api = App.api ?: return
+        val env = App.vault.envId
+        load({ Updater(api, env).check() }) { r ->
+            Updates.found(r.getOrNull() ?: UpdateCheck(UpdateCheck.Kind.NO, "", "", "Could not check for a newer version: ${r.exceptionOrNull()?.plain()}"))
+            showUpdate()
+        }
+    }
+
+    private lateinit var updates: FrameLayout
+
+    private fun showUpdate() {
+        updates.removeAllViews()
+        updates.addView(updateRow())
     }
 
     override fun build(): View {
+        updates = FrameLayout(ctx)
         val v = App.vault
         val account = ctx.row(
             ctx.label(v.username.take(1).uppercase(), 17f, Th.text, bold = true).apply {
@@ -281,7 +303,7 @@ class SettingsScreen(act: MainActivity) : Screen(act) {
             ctx.heading("Account"),
             ctx.card(account, lock).lay(MATCH, WRAP, b = 20),
             ctx.heading("Portainer"),
-            ctx.card(ctx.listRow(v.envName.ifEmpty { "Environment" }, host(v.base), note = if (v.version.isEmpty()) null else "Version ${v.version}", chevron = false)).lay(MATCH, WRAP, b = 20),
+            ctx.card(ctx.listRow(v.envName.ifEmpty { "Environment" }, host(v.base), note = if (v.version.isEmpty()) null else "Version ${v.version}", chevron = false), updates).lay(MATCH, WRAP, b = 20),
             ctx.heading("Compose repos"),
             ctx.card(
                 *v.repos.map { r -> ctx.listRow(r.slug, if (r.token.isEmpty()) "Public · ${r.branch}" else "Token saved · ${r.branch}") { act.go(RepoScreen(act, r)) } }.toTypedArray(),

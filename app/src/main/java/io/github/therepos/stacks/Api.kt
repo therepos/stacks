@@ -110,6 +110,23 @@ class Api(val base: String, var apiKey: String? = null, var jwt: String? = null)
         }
     }
 
+    /** Any call to Docker itself, passed on by Portainer. */
+    fun docker(env: Int, method: String, path: String, body: JSONObject? = null, readMs: Int = 60_000): String =
+        text(method, "/api/endpoints/$env/docker$path", body?.toString(), readMs)
+
+    fun dockerBytes(env: Int, path: String): ByteArray = call("GET", "/api/endpoints/$env/docker$path")
+
+    /** Portainer's version, and the newest one it knows of ("" when it does not say). */
+    fun versions(): Pair<String, String> = try {
+        val o = JSONObject(text("GET", "/api/system/version"))
+        o.getString("ServerVersion") to o.optString("LatestVersion")
+    } catch (e: org.json.JSONException) {
+        version() to ""
+    } catch (e: ApiError) {
+        if (e.code != 404 && e.code != 403) throw e
+        version() to ""
+    }
+
     fun inspect(env: Int, id: String): JSONObject = JSONObject(text("GET", "/api/endpoints/$env/docker/containers/$id/json"))
 
     fun stats(env: Int, id: String): JSONObject = JSONObject(text("GET", "/api/endpoints/$env/docker/containers/$id/stats?stream=false"))

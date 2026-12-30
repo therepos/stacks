@@ -24,6 +24,10 @@ Android 16. The repo is public but the app is early.
     optional or prefilled. Pure, unit-tested in `ComposeTest.kt`.
   - `GitHub.kt`: downloads a compose repo as one zip (one call, so no hourly limit problem). Its errors
     carry code 0: a 401 would look like Portainer's sign-in expiring.
+  - `Update.kt`: updates Portainer through Portainer. `Updater` makes a copy of its container from the newest
+    image, then a helper container (`Swap.SCRIPT`, on `docker:28-cli`) stops the old one, copies `/data` to
+    `/data/.stacks-copy`, starts the new one and goes back if it does not answer. `Swap` is pure, unit-tested in
+    `SwapTest.kt`. `UpdateScreen.kt` shows it.
   - `Api.kt`: every call to Portainer. Blocking; always called through `Bg` or `Screen.load`.
   - `Vault.kt`: what is remembered. The Portainer key is encrypted with an Android Keystore key.
   - `Ui.kt`: colours (`Th`), background work (`Bg`) and the small view toolkit. No XML layouts:
@@ -81,6 +85,11 @@ Android 16. The repo is public but the app is early.
 
 - Every behaviour change gets a line in `ci/emulator-test.sh` (`result "<name>: ..."`) and an
   entry in `ci/check-results.py`; pure logic gets a unit test in `RulesTest.kt`.
+- `ci/update-stage.sh` sets up the update test: an older Portainer, and a registry on the build machine
+  that first offers a broken image and then the real one.
+- `dockerd` runs in a cloud session, so `Updater` can be tried here on the JVM against a real Portainer
+  (compile with the Kotlin compiler from Maven and Robolectric's `android-all` jar).
+- An update must always end with a Portainer running: the new one, or the old one with its data put back.
 - Tap by text with `tap_exact`; `tap_on` matches the first text that contains the words.
 
 ## Status
@@ -90,11 +99,10 @@ Android 16. The repo is public but the app is early.
   logs, read-only variables and compose file, settings, light and dark.
 - New deployments built: compose repos (GitHub only), prefilled variables, pasted compose files.
 - Not built: editing variables of a running stack, alerts (phases 2 and 3 in the mocks).
-- Both walkthroughs pass (69 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
+- Both walkthroughs pass (80 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
   the owner's phone or his Portainer.
 - Latest release: `v0.1.18` (29 Dec 2026), the first with Deploy.
 - First release: `v0.1.13`, signed with the Stacks key (its own, not the Cues one; SHA-256 starts `F0:88:A5:3A`).
   `io.github.therepos.stacks` is registered with that key in the owner's Android Developer Console (in review on
   28 Dec 2026). The owner has yet to install it on his phone and try it against his Portainer.
-- Asked for next: updating Portainer itself from Settings, as `update` in `therepos/proxmox` `apps/setup-portainer.sh`
-  does (pull the image, recreate the container with the same settings). Show a mock first.
+- Updating Portainer from Settings built, for a single Portainer on its own server (not Swarm, not a fixed image).
