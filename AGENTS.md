@@ -87,15 +87,17 @@ These apply in every therepos repo. This repo's own rules, outside this block, w
 - Kotlin, plain Views, no androidx or other libraries (unit tests alone use `org.json`).
   minSdk 31, target and compile SDK 36.
 - Cloud sessions cannot compile with Gradle (Google's SDK hosts are unreachable): GitHub Actions
-  builds and tests. Every push to any branch runs `build.yml`: build, unit tests, lint, then the
+  builds and tests. Every push to any branch runs `ci-build.yml`: build, unit tests, lint, then the
   walkthrough on Android 14 and Android 16 against Portainer CE (`portainer/portainer-ce:lts`).
-- Results land on the `build-output` branch: `run.txt`, `build-errors.txt`, `tests/summary.txt`,
+- Results land on the `ci-build-output` branch: `run.txt`, `build-errors.txt`, `tests/summary.txt`,
   `portainer/*.json` (what Portainer really answered), and `emulator/` and `emulator36/` with
   `verdict.txt`, `results.txt`, screenshots and screen dumps. Look at the screenshots, not only
   the verdict.
-- A push to `main` publishes pre-release `v0.1.<run number>` with `Stacks.apk` only when the APK was
+- A push to `main` publishes pre-release `v0.1.<build number>` with `Stacks.apk` only when the APK was
   signed in that run and both walkthroughs print `PASS`. Put `[skip ci]` in the commit message when
   the app itself does not change.
+- The build number is the workflow's run number plus 22, set at the top of `ci-build.yml`. Renaming that file
+  restarts GitHub's count, so raise the 22 to the last build number, or phones will refuse the update.
 - Signing key: repo secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` (the alias is read from the
   keystore). Never commit it, never print it. Cloud sessions cannot set secrets.
 - In Singapore the owner's phone installs only an app whose ID and signing key are registered in
