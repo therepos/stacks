@@ -1,0 +1,9 @@
+[47,1779][917,1841] Import .env
+[917,1752][1033,1868] Close
+[47,1889][1033,1932] Fills variables with matching names.
+[47,1953][1033,2111] Device
+[189,1985][1033,2034] Device
+[189,2039][403,2079] Pick a .env file
+[47,2111][1033,2269] Clipboard
+[189,2143][1033,2192] Clipboard
+[189,2197][540,2237] Copied KEY=value lines

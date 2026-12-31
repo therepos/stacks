@@ -1,0 +1,7 @@
+[47,1880][917,1942] Restart demo?
+[917,1853][1033,1969] Close
+[47,1990][1033,2096] Its 2 containers will be unavailable for a few seconds. Nothing is downloaded or changed.
+[47,2143][527,2269] Cancel
+[227,2182][346,2229] Cancel
+[553,2143][1033,2269] Restart
+[763,2182][891,2229] Restart

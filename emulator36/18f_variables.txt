@@ -1,0 +1,21 @@
+[42,165][158,281] Back
+[190,166][1006,234] envdemo
+[190,239][513,279] Step 2 of 2 · variables
+[164,350][1001,397] Filled 2 from envdemo.env
+[164,402][538,442] 1 still needed. 1 optional.
+[42,500][1038,626] Import .env
+[474,539][674,586] Import .env
+[42,668][1038,726] NEEDED
+[42,726][1038,884] APP_SECRET, Not set. Typed in by the test
+[79,761][943,804] APP_SECRET
+[79,809][496,849] Not set. Typed in by the test
+[42,926][1038,984] PREFILLED
+[42,984][1038,1142] APP_GREETING, hello there
+[79,1019][943,1062] APP_GREETING
+[79,1067][237,1107] hello there
+[42,1145][1038,1303] APP_MODE, fancy
+[79,1180][943,1223] APP_MODE
+[79,1228][163,1268] fancy
+[42,1335][1038,1461] Show 1 optional, not set
+[42,2179][1038,2305] Deploy envdemo
+[429,2218][719,2265] Deploy envdemo

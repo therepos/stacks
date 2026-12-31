@@ -1,0 +1,218 @@
+Performing Streamed Install
+Success
+[15:18:07] android 16 api 36
+[15:18:07] portainer { "Version": "2.45.6", "InstanceID": "a91352f1-9ad8-40b2-a4c3-82607b5d04be"}
+Starting: Intent { cmp=io.github.therepos.stacks/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.therepos.stacks/.MainActivity
+TotalTime: 2638
+WaitTime: 2780
+Complete
+01_address: 7 labelled nodes
+[15:18:21] captured 01_address
+[15:18:26] type into 'Portainer address' at 540 1253
+[15:18:36] tap 'Continue' at 540 1075
+[15:18:43] type into 'Portainer address' at 540 809
+[15:18:53] tap 'Continue' at 540 1110
+02_address_not_answering: 9 labelled nodes
+[15:19:04] captured 02_address_not_answering
+[15:19:07] type into 'Portainer address' at 540 778
+[15:19:17] tap 'Continue' at 540 1140
+03_sign_in: 12 labelled nodes
+[15:19:26] captured 03_sign_in
+[15:19:28] type into 'Username' at 540 1115
+[15:19:33] type into 'Password' at 540 929
+[15:19:38] tap 'Sign in' at 540 1211
+04_wrong_password: 13 labelled nodes
+[15:19:48] captured 04_wrong_password
+[15:19:50] type into 'Password' at 540 891
+[15:19:56] tap 'Sign in' at 540 1248
+05_stacks: 28 labelled nodes
+[15:20:08] captured 05_stacks
+[15:20:17] hold 'demo' at 450 908
+[15:20:24] hold 'demo' at 450 908
+06_quick_actions: 12 labelled nodes
+[15:20:35] captured 06_quick_actions
+[15:20:37] tap 'Close' at 975 1657
+[15:20:41] tap 'demo' at 450 908
+07_stack: 27 labelled nodes
+[15:20:53] captured 07_stack
+[15:20:55] tap 'Restart' at 540 563
+08_restart_sheet: 7 labelled nodes
+[15:21:02] captured 08_restart_sheet
+[15:21:04] tap 'Restart' at 793 2206
+[15:21:35] tap 'Stop' at 879 563
+08b_stop_sheet: 7 labelled nodes
+[15:21:42] captured 08b_stop_sheet
+[15:21:44] tap 'Stop' at 793 2206
+08c_stopped: 20 labelled nodes
+[15:22:16] captured 08c_stopped
+[15:22:18] tap 'Start' at 879 563
+08d_started: 27 labelled nodes
+[15:22:55] captured 08d_started
+[15:22:57] tap 'Variables' at 511 1228
+09_variables: 10 labelled nodes
+[15:23:11] captured 09_variables
+[15:23:15] tap 'Compose file' at 511 1389
+10_compose: 7 labelled nodes
+[15:23:24] captured 10_compose
+[15:23:28] tap 'Redeploy' at 201 563
+11_redeploy_sheet: 18 labelled nodes
+[15:23:39] captured 11_redeploy_sheet
+[15:23:41] tap 'Redeploy' at 793 2206
+12_redeploying: 11 labelled nodes
+[15:23:48] captured 12_redeploying
+13_redeployed_check_it: 11 labelled nodes
+[15:24:14] captured 13_redeployed_check_it
+[15:24:18] tap 'demo-web-1' at 435 959
+14_container: 20 labelled nodes
+[15:24:33] captured 14_container
+[15:24:35] tap 'Logs' at 795 916
+15_logs: 7 labelled nodes
+[15:24:45] captured 15_logs
+[15:24:50] tap 'Restart' at 284 916
+[15:24:54] tap 'Restart' at 793 2206
+[15:25:22] tap 'fromgit' at 486 1058
+[15:25:27] tap 'Redeploy' at 201 563
+[15:25:32] tap 'Redeploy' at 793 2206
+16_redeployed_git: 11 labelled nodes
+[15:26:03] captured 16_redeployed_git
+[15:26:10] tap 'Containers' at 405 2253
+17_containers: 42 labelled nodes
+[15:26:22] captured 17_containers
+[15:26:24] tap 'Attention' at 675 2297
+18_attention: 18 labelled nodes
+[15:26:36] captured 18_attention
+[15:26:38] tap 'Stacks' at 135 2253
+[15:26:42] tap 'Deploy' at 945 2253
+18b_deploy_no_repo: 10 labelled nodes
+[15:26:52] captured 18b_deploy_no_repo
+[15:26:54] tap 'Add a repo' at 574 535
+[15:26:58] type into 'Repo address' at 540 439
+[15:27:05] tap 'Connect' at 540 1422
+[15:27:11] type into 'Repo address' at 540 439
+[15:27:21] type into 'Branch' at 540 663
+[15:27:26] tap 'Connect' at 540 1422
+18c_add_repo: 14 labelled nodes
+[15:27:34] captured 18c_add_repo
+[15:27:37] type into 'Repo address' at 540 439
+[15:27:46] tap 'Connect' at 540 1422
+18d_choose_file: 21 labelled nodes
+[15:27:57] captured 18d_choose_file
+[15:28:01] tap 'Settings' at 980 244
+[15:28:05] tap 'therepos/stacks' at 511 1314
+[15:28:09] type into 'Access token' at 540 887
+[15:28:15] tap 'Save' at 540 1422
+[15:28:19] GitHub's own answer for this token: 200
+[15:28:22] type into 'Access token' at 540 887
+[15:29:36] typed a secret into 'Access token': 377 of 377 letters
+[15:29:38] tap 'Save' at 540 1422
+18e_settings_repo: 30 labelled nodes
+[15:29:47] captured 18e_settings_repo
+[15:29:52] tap 'Deploy' at 945 2253
+[15:29:59] tap 'envdemo' at 574 605
+18f_variables: 21 labelled nodes
+[15:30:11] captured 18f_variables
+[15:30:13] tap 'Deploy envdemo' at 540 2242
+[15:30:19] tap 'Cancel' at 287 2206
+[15:30:24] tap 'Import .env' at 540 563
+18g_import: 9 labelled nodes
+[15:30:35] captured 18g_import
+[15:30:37] tap 'Close' at 975 1810
+[15:30:41] tap 'APP_SECRET' at 511 782
+[15:30:49] type into 'Value' at 471 927
+18h_edit_variable: 11 labelled nodes
+[15:30:58] captured 18h_edit_variable
+[15:31:00] tap 'Save' at 540 1386
+[15:31:06] tap 'Deploy envdemo' at 540 2242
+18i_deploying: 11 labelled nodes
+[15:31:13] captured 18i_deploying
+18j_deployed: 11 labelled nodes
+[15:31:38] captured 18j_deployed
+[15:31:47] tap 'envdemo' at 486 1058
+[15:31:52] tap 'Redeploy' at 201 563
+[15:31:56] tap 'Redeploy' at 793 2206
+[15:32:28] tap 'Deploy' at 945 2253
+[15:32:33] tap 'Paste a compose file' at 574 1190
+[15:32:37] type into 'Stack name' at 540 439
+[15:32:42] tap 'Continue' at 540 1422
+[15:32:48] type into 'Stack name' at 540 439
+[15:32:53] type into 'Compose text' at 540 833
+18k_paste: 12 labelled nodes
+[15:33:06] captured 18k_paste
+[15:33:09] tap 'Continue' at 540 1422
+[15:33:15] tap 'Deploy pasted' at 540 2242
+[15:33:19] tap 'Deploy' at 793 2206
+18l_pasted: 11 labelled nodes
+[15:33:49] captured 18l_pasted
+[15:33:51] tap 'Back to stacks' at 540 1113
+[15:33:56] tap 'Settings' at 980 244
+19_settings: 30 labelled nodes
+[15:34:05] captured 19_settings
+[15:34:07] tap 'Dark' at 864 1740
+20_settings_dark: 30 labelled nodes
+[15:34:14] captured 20_settings_dark
+21_stacks_dark: 36 labelled nodes
+[15:34:20] captured 21_stacks_dark
+[15:34:23] tap 'Settings' at 980 244
+[15:34:27] tap 'Device' at 215 1740
+[15:34:31] tap 'Sign out' at 893 466
+[15:34:41] tap 'Use an access token instead' at 540 1758
+22_token_sign_in: 10 labelled nodes
+[15:34:48] captured 22_token_sign_in
+[15:34:50] type into 'Access token' at 540 1252
+[15:35:03] tap 'Sign in' at 540 1074
+Starting: Intent { cmp=io.github.therepos.stacks/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.therepos.stacks/.MainActivity
+TotalTime: 2037
+WaitTime: 2073
+Complete
+23_reopened: 36 labelled nodes
+[15:35:17] captured 23_reopened
+Starting: Intent { cmp=io.github.therepos.stacks/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.therepos.stacks/.MainActivity
+TotalTime: 2345
+WaitTime: 2392
+Complete
+24_offline: 15 labelled nodes
+[15:35:27] captured 24_offline
+[15:35:44] could not find 'Try again' on screen
+[15:35:53] docker.io/portainer/portainer-ce:lts
+registry
+de8f5f08be279cdc305c5fd1e728b98ce0a3b5c1dfa81431252c65ef20b8d711
+[15:35:53] sha256:db49e7d8c4b3df3ce1bfee3760da97d2baf8777da7dfc77949b472444bc4d565
+Starting: Intent { cmp=io.github.therepos.stacks/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.therepos.stacks/.MainActivity
+TotalTime: 1599
+WaitTime: 1637
+Complete
+[15:36:02] type into 'Portainer address' at 540 1253
+[15:36:07] tap 'Continue' at 540 1075
+[15:36:14] type into 'Username' at 540 1115
+[15:36:18] type into 'Password' at 540 929
+[15:36:24] tap 'Sign in' at 540 1211
+[15:36:30] tap 'Settings' at 980 244
+25_update_available: 28 labelled nodes
+[15:36:41] captured 25_update_available
+[15:36:43] tap 'Update available' at 489 1045
+26_update_sheet: 9 labelled nodes
+[15:36:52] captured 26_update_sheet
+[15:36:54] tap 'Update' at 793 2206
+27_updating: 11 labelled nodes
+[15:37:00] captured 27_updating
+28_update_failed: 18 labelled nodes
+[15:37:13] captured 28_update_failed
+[15:37:14] 
+[15:37:16] tap 'Try again' at 284 1813
+29_updated: 13 labelled nodes
+[15:37:33] captured 29_updated
+30_up_to_date: 27 labelled nodes
+[15:37:42] captured 30_up_to_date
+[15:37:49] portainer

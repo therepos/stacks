@@ -1,0 +1,12 @@
+[42,623][1038,709] Sign in
+[42,725][791,772] Use the Portainer username and password.
+[157,861][853,904] 10.0.2.2:9000
+[853,825][1022,941] Change
+[42,994][197,1034] Username
+[42,1050][1038,1181] Username
+[42,1218][193,1258] Password
+[42,1274][1038,1405] Password
+[42,1421][1038,1511] Not kept on this phone. Portainer gives this app its own key, which sign out removes.
+[42,1558][1038,1684] Sign in
+[514,1597][634,1644] Sign in
+[42,1700][1038,1816] Use an access token instead

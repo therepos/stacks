@@ -1,0 +1,21 @@
+[42,165][158,281] Back
+[190,166][1006,234] Deploy
+[190,239][716,279] Step 1 of 2 · choose a compose file
+[157,318][996,444] Search compose files
+[42,491][1038,549] THEREPOS/STACKS
+[42,549][1038,707] envdemo, 4 variables · envdemo.env found
+[206,581][943,630] envdemo
+[206,635][692,675] 4 variables · envdemo.env found
+[42,710][1038,868] git, No variables needed
+[206,742][943,791] git
+[206,796][513,836] No variables needed
+[42,871][1038,1029] demo, Already deployed
+[206,903][943,952] demo
+[206,957][464,997] Already deployed
+[42,1076][1038,1134] FROM SOMEWHERE ELSE
+[42,1134][1038,1292] Paste a compose file, From the clipboard
+[206,1166][943,1215] Paste a compose file
+[206,1220][490,1260] From the clipboard
+[42,1295][1038,1453] Add a repo, From GitHub
+[206,1327][943,1376] Add a repo
+[206,1381][398,1421] From GitHub

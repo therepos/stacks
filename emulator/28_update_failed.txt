@@ -1,0 +1,22 @@
+[42,165][158,281] Back
+[42,318][1038,404] Update did not finish
+[42,415][1038,458] Portainer is back on 2.39.9. Stacks kept running.
+[200,521][1001,570] Downloaded
+[200,575][543,618] The newest Portainer
+[200,695][1001,744] Data copied
+[200,749][611,792] Kept until the next update
+[200,869][1001,918] The new version did not start
+[200,923][476,966] It did not answer.
+[200,1043][1001,1092] Old version is back
+[200,1097][794,1140] With the data from before the update
+[79,1246][1001,1281] WHAT PORTAINER SAID
+[79,1297][1001,1537] cannot open the database
+cannot open the database
+cannot open the database
+cannot open the database
+cannot open the database
+[42,1569][1038,1703] Nothing was lost. Try again later, or when a newer version is out.
+[42,1750][527,1876] Try again
+[237,1789][399,1836] Try again
+[553,1750][1038,1876] Copy error
+[738,1789][921,1836] Copy error

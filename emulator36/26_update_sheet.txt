@@ -1,0 +1,9 @@
+[47,1559][917,1621] Update Portainer?
+[917,1532][1033,1648] Close
+[47,1669][1033,1834] Downloads 2.45.6 and starts Portainer again with the same settings. It does not answer for about a minute. Stacks keep running.
+[89,1908][991,1951] Copy made first
+[89,1962][991,2059] Portainer's data is copied before the update. If the new version does not start, the old one comes back by itself.
+[47,2143][527,2269] Cancel
+[227,2182][346,2229] Cancel
+[553,2143][1033,2269] Update
+[764,2182][889,2229] Update

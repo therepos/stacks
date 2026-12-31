@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.therepos.stacks.ComposeTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-31T14:53:23.380Z" hostname="runnervmee2he" time="0.084">
+  <properties/>
+  <testcase name="standInsCountAsEmpty" classname="io.github.therepos.stacks.ComposeTest" time="0.029"/>
+  <testcase name="filledNeededAndOptional" classname="io.github.therepos.stacks.ComposeTest" time="0.017"/>
+  <testcase name="repoAddresses" classname="io.github.therepos.stacks.ComposeTest" time="0.007"/>
+  <testcase name="names" classname="io.github.therepos.stacks.ComposeTest" time="0.001"/>
+  <testcase name="stackEnvNeedsEveryLine" classname="io.github.therepos.stacks.ComposeTest" time="0.001"/>
+  <testcase name="envValues" classname="io.github.therepos.stacks.ComposeTest" time="0.004"/>
+  <testcase name="hintWithExampleAndRandom" classname="io.github.therepos.stacks.ComposeTest" time="0.003"/>
+  <testcase name="variablesInAComposeFile" classname="io.github.therepos.stacks.ComposeTest" time="0.001"/>
+  <testcase name="hintsComeFromComments" classname="io.github.therepos.stacks.ComposeTest" time="0.0"/>
+  <testcase name="zipPairsFilesInTheSameFolder" classname="io.github.therepos.stacks.ComposeTest" time="0.018"/>
+  <testcase name="fillMatchesNamesOnly" classname="io.github.therepos.stacks.ComposeTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

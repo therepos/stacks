@@ -1,0 +1,9 @@
+[184,417][462,528] Stacks
+[42,552][568,599] Portainer, made for the phone.
+[42,657][313,697] Portainer address
+[42,713][1038,844] http://10.0.2.2:9
+[42,860][781,900] The address used to open Portainer in a browser.
+[42,921][965,961] This address is not encrypted. Use it only on a home network.
+[42,987][723,1030] Portainer is not answering at this address.
+[42,1077][1038,1203] Continue
+[495,1116][652,1163] Continue

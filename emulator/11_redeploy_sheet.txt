@@ -1,0 +1,18 @@
+[47,1389][917,1451] Redeploy demo
+[917,1362][1033,1478] Close
+[47,1531][854,1579] Pull newest images
+[47,1584][521,1624] Downloads newer versions first
+[886,1520][1033,1636] Pull newest images, on
+[891,1536][1028,1620] Pull newest images, on
+[47,1664][854,1712] Prune
+[47,1717][854,1807] Removes containers no longer in the compose file. Volumes and folders stay.
+[886,1678][1033,1794] Prune, off
+[891,1694][1028,1778] Prune, off
+[47,1815][1033,1973] View compose file, The version Portainer holds now
+[84,1847][938,1896] View compose file
+[84,1901][570,1941] The version Portainer holds now
+[47,1999][1033,2096] Uses the compose file saved in Portainer. Variables stay unchanged.
+[47,2143][527,2269] Cancel
+[227,2182][346,2229] Cancel
+[553,2143][1033,2269] Redeploy
+[746,2182][908,2229] Redeploy

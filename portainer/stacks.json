@@ -1,0 +1,104 @@
+[
+ {
+  "Id": 1,
+  "Name": "demo",
+  "Type": 2,
+  "EndpointId": 1,
+  "SwarmId": "",
+  "EntryPoint": "docker-compose.yml",
+  "Env": [
+   {
+    "name": "GREETING",
+    "value": "hello"
+   },
+   {
+    "name": "SECRET_TOKEN",
+    "value": "s3cret"
+   }
+  ],
+  "ResourceControl": {
+   "Id": 1,
+   "ResourceId": "1_demo",
+   "SubResourceIds": [],
+   "Type": 6,
+   "UserAccesses": [],
+   "TeamAccesses": [],
+   "Public": false,
+   "AdministratorsOnly": true,
+   "System": false
+  },
+  "Status": 1,
+  "DeploymentStartStatus": 0,
+  "ProjectPath": "/data/compose/1",
+  "CreationDate": 1798728844,
+  "CreatedBy": "admin",
+  "UpdateDate": 0,
+  "UpdatedBy": "",
+  "AdditionalFiles": null,
+  "AutoUpdate": null,
+  "Option": null,
+  "GitConfig": null,
+  "FromAppTemplate": false,
+  "Namespace": "",
+  "DeploymentStatus": [
+   {
+    "Status": 3,
+    "Time": 1798728844
+   },
+   {
+    "Status": 1,
+    "Time": 1798728846
+   }
+  ]
+ },
+ {
+  "Id": 2,
+  "Name": "fromgit",
+  "Type": 2,
+  "EndpointId": 1,
+  "SwarmId": "",
+  "EntryPoint": "ci/fixtures/git-compose.yml",
+  "Env": [],
+  "ResourceControl": {
+   "Id": 2,
+   "ResourceId": "1_fromgit",
+   "SubResourceIds": [],
+   "Type": 6,
+   "UserAccesses": [],
+   "TeamAccesses": [],
+   "Public": false,
+   "AdministratorsOnly": true,
+   "System": false
+  },
+  "Status": 1,
+  "DeploymentStartStatus": 0,
+  "ProjectPath": "/data/compose/2",
+  "CreationDate": 1798728844,
+  "CreatedBy": "admin",
+  "UpdateDate": 0,
+  "UpdatedBy": "",
+  "AdditionalFiles": null,
+  "AutoUpdate": null,
+  "Option": null,
+  "GitConfig": {
+   "URL": "https://github.com/therepos/stacks",
+   "ReferenceName": "refs/heads/main",
+   "ConfigFilePath": "ci/fixtures/git-compose.yml",
+   "ConfigHash": "785b74772804c669a0b5f7ed56c47209a90201af",
+   "TLSSkipVerify": false
+  },
+  "WorkflowID": 1,
+  "FromAppTemplate": false,
+  "Namespace": "",
+  "DeploymentStatus": [
+   {
+    "Status": 3,
+    "Time": 1798728844
+   },
+   {
+    "Status": 1,
+    "Time": 1798728846
+   }
+  ]
+ }
+]

@@ -1,0 +1,10 @@
+[42,165][158,281] Back
+[190,166][1006,234] Deploy
+[190,239][716,279] Step 1 of 2 · choose a compose file
+[42,318][1038,476] Paste a compose file, From the clipboard
+[206,350][943,399] Paste a compose file
+[206,404][490,444] From the clipboard
+[42,479][1038,637] Add a repo, From GitHub
+[206,511][943,560] Add a repo
+[206,565][398,605] From GitHub
+[42,637][1038,766] With a repo, compose files are listed here and variables are prefilled.

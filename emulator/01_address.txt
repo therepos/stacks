@@ -1,0 +1,7 @@
+[184,892][461,1003] Stacks
+[42,1027][568,1074] Portainer, made for the phone.
+[42,1132][313,1172] Portainer address
+[42,1188][1038,1319] https://portainer.example.com
+[42,1335][781,1375] The address used to open Portainer in a browser.
+[42,1422][1038,1548] Continue
+[495,1461][652,1508] Continue

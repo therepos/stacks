@@ -1,0 +1,27 @@
+[42,165][158,281] Back
+[922,165][1038,281] More actions
+[42,318][1038,404] demo
+[42,415][264,458] 1 of 2 running
+[264,415][603,458]  · last deployed today
+[42,500][360,626] Redeploy
+[161,541][309,584] Redeploy
+[381,500][699,626] Restart
+[515,541][633,584] Restart
+[720,500][1038,626] Stop
+[876,541][950,584] Stop
+[42,684][1038,742] CONTAINERS
+[42,742][1038,900] demo-bad-1, Exited (1) Less than a second ago, Stopped
+[79,774][789,823] demo-bad-1
+[79,828][589,868] Exited (1) Less than a second ago
+[810,799][943,842] Stopped
+[42,903][1038,1061] demo-web-1, Up Less than a second, Running
+[79,935][791,984] demo-web-1
+[79,989][422,1029] Up Less than a second
+[812,960][943,1003] Running
+[42,1114][1038,1172] SETUP
+[42,1172][1038,1330] Variables, 2 set
+[79,1204][943,1253] Variables
+[79,1258][153,1298] 2 set
+[42,1333][1038,1491] Compose file, Saved in Portainer
+[79,1365][943,1414] Compose file
+[79,1419][354,1459] Saved in Portainer

@@ -1,0 +1,5 @@
+package: name='io.github.therepos.stacks' versionCode='25' versionName='0.1.25' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'31'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.USE_BIOMETRIC'

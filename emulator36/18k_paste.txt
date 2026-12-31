@@ -1,0 +1,12 @@
+[42,165][158,281] Back
+[190,166][1006,234] Paste a compose file
+[190,239][351,279] Step 1 of 2
+[42,318][221,358] Stack name
+[42,374][1038,505] pasted
+[42,542][242,582] Compose file
+[42,598][1038,1069] {services: {one: {image: "busybox:1.36",command: sleep 36000}}}
+[42,1095][1038,1221] Paste from clipboard
+[391,1134][757,1181] Paste from clipboard
+[42,1290][1038,1333] A stack named demo already exists. Choose another name.
+[42,1359][1038,1485] Continue
+[495,1398][652,1445] Continue

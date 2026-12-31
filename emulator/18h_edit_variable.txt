@@ -1,0 +1,11 @@
+[47,1366][917,1428] APP_SECRET
+[917,1339][1033,1455] Close
+[47,1476][1033,1519] From envdemo.env: Typed in by the test.
+[47,1556][896,1687] ••••••••••••
+[917,1563][1033,1679] Show or hide
+[47,1713][1033,1839] Paste from clipboard
+[391,1752][757,1799] Paste from clipboard
+[47,1865][1033,1991] Generate
+[494,1904][654,1951] Generate
+[47,2017][1033,2143] Save
+[531,2056][616,2103] Save

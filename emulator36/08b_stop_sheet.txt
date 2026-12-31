@@ -1,0 +1,7 @@
+[47,1939][917,2001] Stop demo?
+[917,1912][1033,2028] Close
+[47,2049][1033,2096] Its containers stay off until the stack is started again.
+[47,2143][527,2269] Cancel
+[227,2182][346,2229] Cancel
+[553,2143][1033,2269] Stop
+[786,2182][867,2229] Stop

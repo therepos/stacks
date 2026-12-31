@@ -1,0 +1,38 @@
+[42,201][668,287] Containers
+[668,222][890,265] 4 of 5 running
+[922,186][1038,302] A
+[157,339][996,465] Search containers
+[42,502][197,607] All 5
+[218,502][474,607] No stack 2
+[495,502][741,607] Stopped 1
+[42,649][1038,707] NOT IN A STACK
+[42,707][1038,865] loose, Up 10 minutes, Running
+[79,739][791,788] loose
+[79,793][297,833] Up 10 minutes
+[812,764][943,807] Running
+[42,868][1038,1026] portainer, Up 10 minutes, Running
+[79,900][791,949] portainer
+[79,954][297,994] Up 10 minutes
+[812,925][943,968] Running
+[42,1068][1038,1126] IN A STACK
+[42,1126][1038,1284] demo-bad-1, demo, Stopped
+[79,1158][789,1207] demo-bad-1
+[79,1212][165,1252] demo
+[810,1183][943,1226] Stopped
+[42,1287][1038,1445] demo-web-1, demo, Running
+[79,1319][791,1368] demo-web-1
+[79,1373][165,1413] demo
+[812,1344][943,1387] Running
+[42,1448][1038,1606] fromgit-hello-1, fromgit, Running
+[79,1480][791,1529] fromgit-hello-1
+[79,1534][190,1574] fromgit
+[812,1505][943,1548] Running
+[0,2169][270,2337] Stacks
+[88,2279][182,2316] Stacks
+[270,2169][540,2337] Containers
+[329,2279][480,2316] Containers
+[540,2169][810,2337] Attention, 1
+[701,2190][748,2237] 1
+[611,2279][739,2316] Attention
+[810,2169][1080,2337] Deploy
+[897,2279][992,2316] Deploy

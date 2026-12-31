@@ -1,0 +1,13 @@
+[42,165][158,281] Back
+[42,318][1038,404] Updated
+[42,415][1038,458] Portainer 2.45.6 is running.
+[200,521][1001,570] Downloaded
+[200,575][543,618] The newest Portainer
+[200,695][1001,744] Data copied
+[200,749][611,792] Kept until the next update
+[200,869][1001,918] Portainer started again
+[200,923][571,966] With the same settings
+[200,1043][1001,1092] Check that it answers
+[200,1097][577,1140] Still signed in · 5 stacks
+[42,1224][1038,1350] Back to settings
+[433,1263][715,1310] Back to settings

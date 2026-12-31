@@ -1,0 +1,10 @@
+[42,165][158,281] Back
+[190,166][1006,234] Variables
+[190,239][375,279] demo · 2 set
+[42,318][1038,476] GREETING, hello
+[79,353][1006,396] GREETING
+[79,401][151,441] hello
+[42,479][1038,637] SECRET_TOKEN, ••••••••••  tap to show
+[79,514][1006,557] SECRET_TOKEN
+[79,562][382,602] ••••••••••  tap to show
+[42,637][1038,709] Read-only for now. Editing comes in the next version.

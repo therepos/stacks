@@ -1,0 +1,10 @@
+[42,760][1038,846] Sign in
+[42,862][671,909] Use an access token from Portainer.
+[157,998][853,1041] 10.0.2.2:9000
+[853,962][1022,1078] Change
+[42,1131][248,1171] Access token
+[42,1187][1038,1318] Access token
+[42,1334][836,1374] Made in Portainer under My account, Access tokens.
+[42,1421][1038,1547] Sign in
+[514,1460][634,1507] Sign in
+[42,1563][1038,1679] Use username and password instead

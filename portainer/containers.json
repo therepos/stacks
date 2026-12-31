@@ -1,0 +1,437 @@
+[
+ {
+  "Command": "sh -c 'while true; do echo \"hello from git\"; sleep 3; done'",
+  "Created": 1798728846,
+  "Health": {
+   "FailingStreak": 0,
+   "Status": "none"
+  },
+  "HostConfig": {
+   "NetworkMode": "fromgit_default"
+  },
+  "Id": "a29c8fa392b3e86282c2ae62022c881db56b127d73d65b9dfccda7a0c407f1dc",
+  "Image": "busybox:1.36",
+  "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+  "ImageManifestDescriptor": {
+   "annotations": {
+    "com.docker.official-images.bashbrew.arch": "amd64",
+    "org.opencontainers.image.base.name": "scratch",
+    "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+    "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+    "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+    "org.opencontainers.image.version": "1.36.1-glibc"
+   },
+   "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+   },
+   "size": 610
+  },
+  "Labels": {
+   "com.docker.compose.config-hash": "e9099c5b04ce90a50542b0a42bcedce1c71ea23cb09c65e494dcc965b8fa886d",
+   "com.docker.compose.container-number": "1",
+   "com.docker.compose.depends_on": "",
+   "com.docker.compose.image": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+   "com.docker.compose.oneoff": "False",
+   "com.docker.compose.project": "fromgit",
+   "com.docker.compose.project.config_files": "/data/compose/2/ci/fixtures/git-compose.yml",
+   "com.docker.compose.project.working_dir": "/data/compose/2/ci/fixtures",
+   "com.docker.compose.service": "hello",
+   "com.docker.compose.version": ""
+  },
+  "Mounts": [],
+  "Names": [
+   "/fromgit-hello-1"
+  ],
+  "NetworkSettings": {
+   "Networks": {
+    "fromgit_default": {
+     "Aliases": null,
+     "DNSNames": null,
+     "DriverOpts": null,
+     "EndpointID": "99648ad3e569951c2c93936adafdea3ef2ad9d8a9b14065fbe8eb7b5b0315005",
+     "Gateway": "172.19.0.1",
+     "GlobalIPv6Address": "",
+     "GlobalIPv6PrefixLen": 0,
+     "GwPriority": 0,
+     "IPAMConfig": null,
+     "IPAddress": "172.19.0.2",
+     "IPPrefixLen": 16,
+     "IPv6Gateway": "",
+     "Links": null,
+     "MacAddress": "5a:bf:f8:8b:8e:08",
+     "NetworkID": "211babbf20956fdfe64be3fb3b5d1f77e012c338e32b7cb2926d5a44dbb5fbcd"
+    }
+   }
+  },
+  "Portainer": {
+   "ResourceControl": {
+    "Id": 2,
+    "ResourceId": "1_fromgit",
+    "SubResourceIds": [],
+    "Type": 6,
+    "UserAccesses": [],
+    "TeamAccesses": [],
+    "Public": false,
+    "AdministratorsOnly": true,
+    "System": false
+   }
+  },
+  "Ports": [],
+  "State": "running",
+  "Status": "Up 4 seconds"
+ },
+ {
+  "Command": "sh -c 'echo starting; echo \"Error - no space left on device\"; exit 1'",
+  "Created": 1798728846,
+  "Health": {
+   "FailingStreak": 0,
+   "Status": "none"
+  },
+  "HostConfig": {
+   "NetworkMode": "demo_default"
+  },
+  "Id": "a0ed5828cd12340fc7816b344bedd95c54b279e9c7a9fde6cd0ba4050703c6c3",
+  "Image": "busybox:1.36",
+  "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+  "ImageManifestDescriptor": {
+   "annotations": {
+    "com.docker.official-images.bashbrew.arch": "amd64",
+    "org.opencontainers.image.base.name": "scratch",
+    "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+    "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+    "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+    "org.opencontainers.image.version": "1.36.1-glibc"
+   },
+   "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+   },
+   "size": 610
+  },
+  "Labels": {
+   "com.docker.compose.config-hash": "d06c2a5d98529ea27f199d88dd4bf547f11dafc15bb6369b70f1d657253147cd",
+   "com.docker.compose.container-number": "1",
+   "com.docker.compose.depends_on": "",
+   "com.docker.compose.image": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+   "com.docker.compose.oneoff": "False",
+   "com.docker.compose.project": "demo",
+   "com.docker.compose.project.config_files": "/data/compose/1/docker-compose.yml",
+   "com.docker.compose.project.working_dir": "/data/compose/1",
+   "com.docker.compose.service": "bad",
+   "com.docker.compose.version": ""
+  },
+  "Mounts": [],
+  "Names": [
+   "/demo-bad-1"
+  ],
+  "NetworkSettings": {
+   "Networks": {
+    "demo_default": {
+     "Aliases": null,
+     "DNSNames": null,
+     "DriverOpts": null,
+     "EndpointID": "",
+     "Gateway": "",
+     "GlobalIPv6Address": "",
+     "GlobalIPv6PrefixLen": 0,
+     "GwPriority": 0,
+     "IPAMConfig": null,
+     "IPAddress": "",
+     "IPPrefixLen": 0,
+     "IPv6Gateway": "",
+     "Links": null,
+     "MacAddress": "",
+     "NetworkID": "a60527fc93a33d8dfa38c1b9f09042243f94a734c8ee09f8b73ecc8cc0cfd220"
+    }
+   }
+  },
+  "Portainer": {
+   "ResourceControl": {
+    "Id": 1,
+    "ResourceId": "1_demo",
+    "SubResourceIds": [],
+    "Type": 6,
+    "UserAccesses": [],
+    "TeamAccesses": [],
+    "Public": false,
+    "AdministratorsOnly": true,
+    "System": false
+   }
+  },
+  "Ports": [],
+  "State": "exited",
+  "Status": "Exited (1) 4 seconds ago"
+ },
+ {
+  "Command": "sh -c 'i=0; while true; do i=$((i+1)); echo \"tick $i from ${GREETING}\"; sleep 2; done'",
+  "Created": 1798728846,
+  "Health": {
+   "FailingStreak": 0,
+   "Status": "none"
+  },
+  "HostConfig": {
+   "NetworkMode": "demo_default"
+  },
+  "Id": "0cf831b0b4ecc129547eab05a76acf8d5956ca93deb24a6f70831b3a8b14ec02",
+  "Image": "busybox:1.36",
+  "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+  "ImageManifestDescriptor": {
+   "annotations": {
+    "com.docker.official-images.bashbrew.arch": "amd64",
+    "org.opencontainers.image.base.name": "scratch",
+    "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+    "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+    "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+    "org.opencontainers.image.version": "1.36.1-glibc"
+   },
+   "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+   },
+   "size": 610
+  },
+  "Labels": {
+   "com.docker.compose.config-hash": "1b756c8fd7d085a67c7fe119a1545e7d9e7d38ab815f694719a7c432927d7ac2",
+   "com.docker.compose.container-number": "1",
+   "com.docker.compose.depends_on": "",
+   "com.docker.compose.image": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+   "com.docker.compose.oneoff": "False",
+   "com.docker.compose.project": "demo",
+   "com.docker.compose.project.config_files": "/data/compose/1/docker-compose.yml",
+   "com.docker.compose.project.working_dir": "/data/compose/1",
+   "com.docker.compose.service": "web",
+   "com.docker.compose.version": ""
+  },
+  "Mounts": [],
+  "Names": [
+   "/demo-web-1"
+  ],
+  "NetworkSettings": {
+   "Networks": {
+    "demo_default": {
+     "Aliases": null,
+     "DNSNames": null,
+     "DriverOpts": null,
+     "EndpointID": "2bb356fb4ba12bdda02039939a948f87f9d64e4ef22f79d2524a8a51e87f86e7",
+     "Gateway": "172.18.0.1",
+     "GlobalIPv6Address": "",
+     "GlobalIPv6PrefixLen": 0,
+     "GwPriority": 0,
+     "IPAMConfig": null,
+     "IPAddress": "172.18.0.3",
+     "IPPrefixLen": 16,
+     "IPv6Gateway": "",
+     "Links": null,
+     "MacAddress": "52:44:d4:89:a6:81",
+     "NetworkID": "a60527fc93a33d8dfa38c1b9f09042243f94a734c8ee09f8b73ecc8cc0cfd220"
+    }
+   }
+  },
+  "Portainer": {
+   "ResourceControl": {
+    "Id": 1,
+    "ResourceId": "1_demo",
+    "SubResourceIds": [],
+    "Type": 6,
+    "UserAccesses": [],
+    "TeamAccesses": [],
+    "Public": false,
+    "AdministratorsOnly": true,
+    "System": false
+   }
+  },
+  "Ports": [],
+  "State": "running",
+  "Status": "Up 4 seconds"
+ },
+ {
+  "Command": "sleep 36000",
+  "Created": 1798728846,
+  "Health": {
+   "FailingStreak": 0,
+   "Status": "none"
+  },
+  "HostConfig": {
+   "NetworkMode": "bridge"
+  },
+  "Id": "de5f38c0d44acb743e632f5a6a250bcf013c0b42aa6cb9c1d90ed5b2386a3ed3",
+  "Image": "busybox:1.36",
+  "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+  "ImageManifestDescriptor": {
+   "annotations": {
+    "com.docker.official-images.bashbrew.arch": "amd64",
+    "org.opencontainers.image.base.name": "scratch",
+    "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+    "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+    "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+    "org.opencontainers.image.version": "1.36.1-glibc"
+   },
+   "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+   },
+   "size": 610
+  },
+  "Labels": {},
+  "Mounts": [],
+  "Names": [
+   "/loose"
+  ],
+  "NetworkSettings": {
+   "Networks": {
+    "bridge": {
+     "Aliases": null,
+     "DNSNames": null,
+     "DriverOpts": null,
+     "EndpointID": "bad75dc40fbb5e65c8380e16ad43f451ee35b5454566895eb8caa04500ec501e",
+     "Gateway": "172.17.0.1",
+     "GlobalIPv6Address": "",
+     "GlobalIPv6PrefixLen": 0,
+     "GwPriority": 0,
+     "IPAMConfig": null,
+     "IPAddress": "172.17.0.3",
+     "IPPrefixLen": 16,
+     "IPv6Gateway": "",
+     "Links": null,
+     "MacAddress": "62:d2:8c:97:95:a7",
+     "NetworkID": "a3b948e6080322c7598debb43fe86a10f6bfe5c4d5d69f777bb2448d35e08b5d"
+    }
+   }
+  },
+  "Ports": [],
+  "State": "running",
+  "Status": "Up 5 seconds"
+ },
+ {
+  "Command": "/portainer --admin-password-file /tmp/portainer_password",
+  "Created": 1798728841,
+  "Health": {
+   "FailingStreak": 0,
+   "Status": "none"
+  },
+  "HostConfig": {
+   "NetworkMode": "bridge"
+  },
+  "Id": "5e59c1bc498688b456fbaabd5b522b1e26fe782be3c6a33f4ae58f52c833acaf",
+  "Image": "portainer/portainer-ce:lts",
+  "ImageID": "sha256:5f54937b7cd8db38d917f529153ad77bdd79752fc6beef9b34b45c6ef305ab9f",
+  "ImageManifestDescriptor": {
+   "digest": "sha256:3de1d21d3b3198d599504b3098a0b04527a5b8cfa8a97b2149259f7f12d69163",
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+   },
+   "size": 1618
+  },
+  "IsPortainer": true,
+  "Labels": {
+   "com.docker.desktop.extension.api.version": ">= 0.2.2",
+   "com.docker.desktop.extension.icon": "https://portainer-io-assets.sfo2.cdn.digitaloceanspaces.com/logos/portainer.png",
+   "com.docker.extension.additional-urls": "[{\"title\":\"Website\",\"url\":\"https://www.portainer.io?utm_campaign=DockerCon&utm_source=DockerDesktop\"},{\"title\":\"Documentation\",\"url\":\"https://docs.portainer.io\"},{\"title\":\"Support\",\"url\":\"https://join.slack.com/t/portainer/shared_invite/zt-txh3ljab-52QHTyjCqbe5RibC2lcjKA\"}]",
+   "com.docker.extension.detailed-description": "<p data-renderer-start-pos=\"226\">Portainer&rsquo;s Docker Desktop extension gives you access to all of Portainer&rsquo;s rich management functionality within your docker desktop experience.</p><h2 data-renderer-start-pos=\"374\">With Portainer you can:</h2><ul><li>See all your running containers</li><li>Easily view all of your container logs</li><li>Console into containers</li><li>Easily deploy your code into containers using a simple form</li><li>Turn your YAML into custom templates for easy reuse</li></ul><h2 data-renderer-start-pos=\"660\">About Portainer&nbsp;</h2><p data-renderer-start-pos=\"680\">Portainer is the worlds&rsquo; most popular universal container management platform with more than 650,000 active monthly users. Portainer can be used to manage Docker Standalone, Kubernetes and Docker Swarm environments through a single common interface. It includes a simple GitOps automation engine and a Kube API.&nbsp;</p><p data-renderer-start-pos=\"1006\">Portainer Business Edition is our fully supported commercial grade product for business-wide use. It includes all the functionality that businesses need to manage containers at scale. Visit <a class=\"sc-jKJlTe dPfAtb\" href=\"http://portainer.io/\" title=\"http://Portainer.io\" data-renderer-mark=\"true\">Portainer.io</a> to learn more about Portainer Business and <a class=\"sc-jKJlTe dPfAtb\" href=\"http://portainer.io/take-3?utm_campaign=DockerCon&amp;utm_source=Docker%20Desktop\" title=\"http://portainer.io/take-3?utm_campaign=DockerCon&amp;utm_source=Docker%20Desktop\" data-renderer-mark=\"true\">get 3 free nodes.</a></p>",
+   "com.docker.extension.publisher-url": "https://www.portainer.io",
+   "com.docker.extension.screenshots": "[{\"alt\": \"screenshot one\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-1.png\"},{\"alt\": \"screenshot two\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-2.png\"},{\"alt\": \"screenshot three\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-3.png\"},{\"alt\": \"screenshot four\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-4.png\"},{\"alt\": \"screenshot five\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-5.png\"},{\"alt\": \"screenshot six\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-6.png\"},{\"alt\": \"screenshot seven\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-7.png\"},{\"alt\": \"screenshot eight\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-8.png\"},{\"alt\": \"screenshot nine\", \"url\": \"https://portainer-io-assets.sfo2.digitaloceanspaces.com/screenshots/docker-extension-9.png\"}]",
+   "git_commit": "ea1ee8a",
+   "io.portainer.server": "true",
+   "org.opencontainers.image.created": "2026-12-17T02:17:13Z",
+   "org.opencontainers.image.description": "Portainer Community Edition server.",
+   "org.opencontainers.image.documentation": "https://docs.portainer.io",
+   "org.opencontainers.image.revision": "ea1ee8a",
+   "org.opencontainers.image.title": "Portainer CE",
+   "org.opencontainers.image.url": "https://www.portainer.io",
+   "org.opencontainers.image.vendor": "Portainer.io"
+  },
+  "Mounts": [
+   {
+    "Destination": "/var/run/docker.sock",
+    "Mode": "",
+    "Propagation": "rprivate",
+    "RW": true,
+    "Source": "/var/run/docker.sock",
+    "Type": "bind"
+   },
+   {
+    "Destination": "/data",
+    "Driver": "local",
+    "Mode": "",
+    "Name": "6b84ada6106af551456e82c2a27079cdeacba8238fdf95b88d258e7e628d637f",
+    "Propagation": "",
+    "RW": true,
+    "Source": "",
+    "Type": "volume"
+   },
+   {
+    "Destination": "/tmp/portainer_password",
+    "Mode": "ro",
+    "Propagation": "rprivate",
+    "RW": false,
+    "Source": "/home/runner/work/stacks/stacks/out/portainer/admin-password",
+    "Type": "bind"
+   }
+  ],
+  "Names": [
+   "/portainer"
+  ],
+  "NetworkSettings": {
+   "Networks": {
+    "bridge": {
+     "Aliases": null,
+     "DNSNames": null,
+     "DriverOpts": null,
+     "EndpointID": "40dfb32d849301209269cc71c3675cc01e8723bc58d85fb536b465e25e6d4c14",
+     "Gateway": "172.17.0.1",
+     "GlobalIPv6Address": "",
+     "GlobalIPv6PrefixLen": 0,
+     "GwPriority": 0,
+     "IPAMConfig": null,
+     "IPAddress": "172.17.0.2",
+     "IPPrefixLen": 16,
+     "IPv6Gateway": "",
+     "Links": null,
+     "MacAddress": "d6:59:5c:10:3b:5d",
+     "NetworkID": "a3b948e6080322c7598debb43fe86a10f6bfe5c4d5d69f777bb2448d35e08b5d"
+    }
+   }
+  },
+  "Ports": [
+   {
+    "IP": "",
+    "PrivatePort": 8000,
+    "Type": "tcp"
+   },
+   {
+    "IP": "0.0.0.0",
+    "PrivatePort": 9000,
+    "PublicPort": 9000,
+    "Type": "tcp"
+   },
+   {
+    "IP": "::",
+    "PrivatePort": 9000,
+    "PublicPort": 9000,
+    "Type": "tcp"
+   },
+   {
+    "IP": "",
+    "PrivatePort": 9443,
+    "Type": "tcp"
+   }
+  ],
+  "State": "running",
+  "Status": "Up 9 seconds"
+ }
+]

@@ -1,0 +1,11 @@
+[42,165][158,281] Back
+[42,318][1038,404] Updating Portainer
+[42,415][1038,458] Safe to leave this screen. It carries on by itself.
+[200,521][1001,570] Downloaded
+[200,575][543,618] The newest Portainer
+[200,695][1001,744] Portainer is starting again
+[200,749][1001,846] Its data is copied, then the new version starts. Not answering for about a minute.
+[200,923][1001,972] Check that it answers
+[200,977][652,1020] Same address, same sign-in
+[42,1104][1038,1230] Back to settings
+[433,1143][715,1190] Back to settings

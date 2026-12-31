@@ -1,0 +1,51 @@
+$ docker rm -f portainer loose
+$ docker run -d --name portainer -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock -v /home/runner/work/stacks/stacks/out/portainer/admin-password:/tmp/portainer_password:ro portainer/portainer-ce:lts --admin-password-file /tmp/portainer_password
+5e59c1bc498688b456fbaabd5b522b1e26fe782be3c6a33f4ae58f52c833acaf
+ Unable to find image 'portainer/portainer-ce:lts' locally
+lts: Pulling from portainer/portainer-ce
+4f4fb700ef54: Pulling fs layer
+e0b5f6930e63: Pulling fs layer
+28814c6ec1c1: Pulling fs layer
+782f17729860: Pulling fs layer
+24c6a8869d7f: Pulling fs layer
+a4ba297a9188: Pulling fs layer
+e9fa85c05144: Pulling fs layer
+4f4fb700ef54: Already exists
+28814c6ec1c1: Download complete
+782f17729860: Download complete
+e0b5f6930e63: Download complete
+a4ba297a9188: Download complete
+e9fa85c05144: Download complete
+24c6a8869d7f: Download complete
+44136fa355b3: Already exists
+28814c6ec1c1: Pull complete
+782f17729860: Pull complete
+e0b5f6930e63: Pull complete
+02b655920619: Download complete
+6ed0316f20f4: Download complete
+24c6a8869d7f: Pull complete
+4f4fb700ef54: Pull complete
+a4ba297a9188: Pull complete
+e9fa85c05144: Pull complete
+Digest: sha256:5f54937b7cd8db38d917f529153ad77bdd79752fc6beef9b34b45c6ef305ab9f
+Status: Downloaded newer image for portainer/portainer-ce:lts
+
+Portainer {'Version': '2.45.6', 'InstanceID': 'a91352f1-9ad8-40b2-a4c3-82607b5d04be'}
+sign in: 200 ok
+$ curl -s -X POST http://localhost:9000/api/endpoints -H Authorization: Bearer *** -F Name=primary -F EndpointCreationType=1
+environment: {"Id":1,"Name":"primary","Type":1,"ContainerEngine":"","URL":"unix:///var/run/docker.sock","GroupId":1,"PublicURL":"","TLSConfig":{"TLS":false,"TLSSkipVerify":false},"AzureCredentials":{"ApplicationID":"","TenantID":"","AuthenticationKey":""},"Status":1,"EdgeKey":"","EdgeCheckinInterval":0,"Kubernet
+demo stack: 200 {'Id': 1, 'Name': 'demo', 'Type': 2, 'EndpointId': 1, 'SwarmId': '', 'EntryPoint': 'docker-compose.yml', 'Env': [{'name': 'GREETING', 'value': 'hello'}, {'name': 'SECRET_TOKEN', 'value': 's3cret'}], 'ResourceControl': {'Id': 1, 'ResourceId': '1_demo', 'SubResourceIds': [], 'Type': 6, 'UserAccesses':
+git stack: 200 {'Id': 2, 'Name': 'fromgit', 'Type': 2, 'EndpointId': 1, 'SwarmId': '', 'EntryPoint': 'ci/fixtures/git-compose.yml', 'Env': [], 'ResourceControl': {'Id': 2, 'ResourceId': '1_fromgit', 'SubResourceIds': [], 'Type': 6, 'UserAccesses': [], 'TeamAccesses': [], 'Public': False, 'AdministratorsOnly': True
+$ docker run -d --name loose busybox:1.36 sleep 36000
+de5f38c0d44acb743e632f5a6a250bcf013c0b42aa6cb9c1d90ed5b2386a3ed3
+
+stacks 200 2
+endpoints 200 1
+containers 200 5
+$ docker ps -a --format {{.Names}}	{{.Status}}
+fromgit-hello-1	Up 4 seconds
+demo-bad-1	Exited (1) 4 seconds ago
+demo-web-1	Up 5 seconds
+loose	Up 5 seconds
+portainer	Up 9 seconds
+

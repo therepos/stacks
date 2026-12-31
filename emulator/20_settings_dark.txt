@@ -1,0 +1,30 @@
+[42,165][158,281] Back
+[190,189][1006,257] Settings
+[42,318][1038,376] ACCOUNT
+[79,408][195,524] A
+[227,419][785,468] admin
+[227,473][498,513] Portainer account
+[785,408][1001,524] Sign out
+[79,591][838,639] Fingerprint unlock
+[79,644][616,684] Set a screen lock on this phone first
+[870,580][1017,696] Fingerprint unlock, on
+[875,596][1012,680] Fingerprint unlock, on
+[42,770][1038,828] PORTAINER
+[42,828][1038,986] primary, 10.0.2.2:9000, Version 2.45.6
+[79,860][753,909] primary
+[79,914][285,954] 10.0.2.2:9000
+[774,885][1006,928] Version 2.45.6
+[42,989][1038,1147] Up to date, Portainer 2.45.6
+[79,1021][1006,1070] Up to date
+[79,1075][321,1115] Portainer 2.45.6
+[42,1200][1038,1258] COMPOSE REPOS
+[42,1258][1038,1416] therepos/stacks, Token saved · main
+[79,1290][943,1339] therepos/stacks
+[79,1344][369,1384] Token saved · main
+[42,1419][1038,1566] Add a repo
+[79,1468][943,1517] Add a repo
+[42,1619][1038,1677] APPEARANCE
+[53,1688][377,1793] Device
+[377,1688][702,1793] Light
+[702,1688][1027,1793] Dark
+[42,1868][1038,1908] Stacks 0.1.25. Not made by or connected with Portainer.

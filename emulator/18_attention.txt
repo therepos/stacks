@@ -1,0 +1,18 @@
+[42,201][724,287] Attention
+[724,222][890,265] 1 to check
+[922,186][1038,302] A
+[121,376][915,424] demo-bad-1
+[915,380][1001,420] demo
+[79,435][1001,478] Stopped with an error. Stopped 2 minutes ago (code 1).
+[571,504][749,620] Open
+[770,504][1001,620] See logs
+[42,704][1038,744] The other 4 containers are fine or stopped on purpose.
+[0,2169][270,2337] Stacks
+[88,2279][182,2316] Stacks
+[270,2169][540,2337] Containers
+[329,2279][480,2316] Containers
+[540,2169][810,2337] Attention, 1
+[701,2190][748,2237] 1
+[611,2279][739,2316] Attention
+[810,2169][1080,2337] Deploy
+[897,2279][992,2316] Deploy

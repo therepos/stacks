@@ -1,0 +1,16 @@
+[42,165][158,281] Back
+[190,189][1006,257] Add a repo
+[42,318][249,358] Repo address
+[42,374][1038,505] https://github.com/therepos/stacks-not-there
+[42,542][149,582] Branch
+[42,598][1038,729] main
+[42,766][248,806] Access token
+[42,822][1038,953] Access token
+[42,969][693,1009] Only for private repos. Read-only is enough.
+[84,1083][996,1126] One token, entered once
+[84,1137][996,1288] Lists the compose files, and is passed to Portainer on each deploy so it can fetch them. Nothing to set up in Portainer.
+[84,1399][996,1442] Prefilled variables
+[84,1453][996,1550] Keep app.env next to app-compose.yml and its values are prefilled.
+[42,1930][1038,2027] No public repo at this address with a branch named main. A private repo needs an access token.
+[42,2053][1038,2179] Connect
+[501,2092][646,2139] Connect

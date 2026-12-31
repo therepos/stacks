@@ -1,0 +1,12 @@
+[47,1626][917,1688] demo
+[917,1599][1033,1715] Close
+[47,1736][1033,1779] 2 containers, 1 running
+[47,1795][1033,1953] Restart
+[189,1827][1033,1876] Restart
+[189,1881][462,1921] About 10 seconds
+[47,1953][1033,2111] Redeploy
+[189,1985][1033,2034] Redeploy
+[189,2039][691,2079] Newest images and compose file
+[47,2111][1033,2269] Stop
+[189,2143][1033,2192] Stop
+[189,2197][514,2237] Stays off until started

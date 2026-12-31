@@ -1,0 +1,28 @@
+[42,165][158,281] Back
+[190,189][1006,257] Settings
+[42,318][1038,376] ACCOUNT
+[79,408][195,524] A
+[227,419][785,468] admin
+[227,473][498,513] Portainer account
+[785,408][1001,524] Sign out
+[79,591][838,639] Fingerprint unlock
+[79,644][616,684] Set a screen lock on this phone first
+[870,580][1017,696] Fingerprint unlock, on
+[875,596][1012,680] Fingerprint unlock, on
+[42,770][1038,828] PORTAINER
+[42,828][1038,986] primary, 10.0.2.2:9000, Version 2.39.9
+[79,860][753,909] primary
+[79,914][285,954] 10.0.2.2:9000
+[774,885][1006,928] Version 2.39.9
+[42,989][1038,1147] Update available, 2.39.9 now · 2.45.6 is out, ●
+[79,1021][900,1070] Update available
+[79,1075][455,1115] 2.39.9 now · 2.45.6 is out
+[921,1043][943,1092] ●
+[42,1200][1038,1258] COMPOSE REPOS
+[42,1258][1038,1405] Add a repo
+[79,1307][943,1356] Add a repo
+[42,1458][1038,1516] APPEARANCE
+[53,1527][377,1632] Device
+[377,1527][702,1632] Light
+[702,1527][1027,1632] Dark
+[42,1707][1038,1747] Stacks 0.1.25. Not made by or connected with Portainer.

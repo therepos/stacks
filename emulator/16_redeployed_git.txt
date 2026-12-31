@@ -1,0 +1,11 @@
+[42,165][158,281] Back
+[42,318][1038,404] Redeployed
+[42,415][1038,458] Checked for 20 seconds after Portainer finished.
+[200,521][1001,570] Sent to Portainer
+[200,575][774,618] Newest images, latest compose file
+[200,695][1001,744] Portainer finished
+[200,749][531,792] It reported no errors.
+[200,869][1001,918] Check that it stays up
+[200,923][350,966] 1 running
+[42,1050][1038,1176] Back to the stack
+[423,1089][724,1136] Back to the stack

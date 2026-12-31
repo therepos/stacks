@@ -1,0 +1,15 @@
+[42,201][890,287] Stacks
+[922,186][1038,302] A
+[157,339][996,465] Search stacks
+[42,817][1038,885] Portainer is not answering
+[42,901][1038,948] Portainer is not answering at this address.
+[42,1001][1038,1127] Try again
+[493,1040][655,1087] Try again
+[0,2169][270,2337] Stacks
+[88,2279][182,2316] Stacks
+[270,2169][540,2337] Containers
+[329,2279][480,2316] Containers
+[540,2169][810,2337] Attention
+[611,2279][739,2316] Attention
+[810,2169][1080,2337] Deploy
+[897,2279][992,2316] Deploy

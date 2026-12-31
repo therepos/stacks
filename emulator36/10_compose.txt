@@ -1,0 +1,21 @@
+[42,165][158,281] Back
+[190,166][890,234] Compose file
+[190,239][276,279] demo
+[922,165][1038,281] Copy file
+[42,318][381,384] Saved in Portainer
+[42,416][1038,1260] # Used only by the automated test: pasted into Portainer as a stack with two variables.
+services:
+  web:
+    image: busybox:1.36
+    command: sh -c 'i=0; while true; do i=$$((i+1)); echo "tick $$i from $${GREETING}"; sleep 2; done'
+    environment:
+      GREETING: ${GREETING}
+      SECRET_TOKEN: ${SECRET_TOKEN}
+    restart: unless-stopped
+  # Fails on purpose, so the test has something for the Attention list.
+  bad:
+    image: busybox:1.36
+    command: sh -c 'echo starting; echo "Error - no space left on device"; exit 1'
+    restart: "no"
+
+[42,1260][1038,1332] This is the version that is deployed. It is read-only here.

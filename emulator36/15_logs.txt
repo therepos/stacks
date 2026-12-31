@@ -1,0 +1,33 @@
+[42,165][158,281] Back
+[190,166][890,234] Logs
+[190,239][376,279] demo-web-1
+[922,165][1038,281] Copy logs
+[53,329][540,434] Everything
+[540,329][1027,434] Errors · 0
+[42,477][1038,1893] 15:23:53  tick 1 from hello
+15:23:55  tick 2 from hello
+15:23:57  tick 3 from hello
+15:23:59  tick 4 from hello
+15:24:01  tick 5 from hello
+15:24:03  tick 6 from hello
+15:24:05  tick 7 from hello
+15:24:07  tick 8 from hello
+15:24:09  tick 9 from hello
+15:24:11  tick 10 from hello
+15:24:13  tick 11 from hello
+15:24:15  tick 12 from hello
+15:24:17  tick 13 from hello
+15:24:19  tick 14 from hello
+15:24:21  tick 15 from hello
+15:24:23  tick 16 from hello
+15:24:25  tick 17 from hello
+15:24:27  tick 18 from hello
+15:24:29  tick 19 from hello
+15:24:31  tick 20 from hello
+15:24:33  tick 21 from hello
+15:24:35  tick 22 from hello
+15:24:37  tick 23 from hello
+15:24:39  tick 24 from hello
+15:24:41  tick 25 from hello
+15:24:43  tick 26 from hello
+
