@@ -9,5 +9,5 @@
         <item name="android:colorAccent">#B4780F</item>
     </style>
     <color name="window">#FFFFFF</color>
-    <color name="icon_bg">#F2B544</color>
+    <color name="icon_bg">#FFFFFF</color>
 </resources>

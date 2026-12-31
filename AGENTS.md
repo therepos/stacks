@@ -116,6 +116,9 @@ These apply in every therepos repo. This repo's own rules, outside this block, w
 - Never store the password. Never log or show the Portainer key.
 - Do not use the name or logo of Portainer in the app's name or icon; say "not connected with
   Portainer" where the app describes itself.
+- App icon, chosen by the owner: white background, layers dark grey `#5F6B7A`, blue `#13BEF9`, light grey `#C3CAD4`
+  from the top. It is Stacks' own; Cues and Places keep theirs. Amber stays the accent inside the app.
+- Show the owner mocks as pictures in the chat, not on a design canvas.
 - Redeploy must send the stack's variables back unchanged (walkthrough check
   `redeploy_kept_variables`): Portainer replaces them with whatever the call carries.
 - Progress screens show only what the app can observe: sent, Portainer finished, containers still
