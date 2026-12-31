@@ -15,7 +15,7 @@ stacks
 └── PRIVACY.md
 ```
 
-- **workflows** - every change is built and walked through on Android 14 and 16 against a real Portainer; `main` publishes a pre-release when both pass.
+- **workflows** - every change is built and walked through on Android 14 and 16 against a real Portainer; `main` publishes a release when both pass.
 - **app** - the app itself.
 - **ci** - starts the test Portainer, walks the app through it and gives the pass or fail.
 - **fixtures** - the compose files the tests deploy.

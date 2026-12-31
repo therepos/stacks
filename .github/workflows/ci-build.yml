@@ -4,6 +4,11 @@ on:
   push:
     branches-ignore: [ci-build-output]
   workflow_dispatch:
+    inputs:
+      quick_look:
+        description: Publish a pre-release before the phone tests, for a quick look
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -74,6 +79,16 @@ jobs:
           git commit -q -m "Build ${{ env.BUILD_NUMBER }} of ${{ github.sha }} (early)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-build-output
 
+      # A quick look, only when asked for: a signed pre-release, before the walkthroughs have run.
+      - name: Publish quick look
+        if: success() && inputs.quick_look && env.KEYSTORE_FILE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="0.1.${{ env.BUILD_NUMBER }}"
+          cp app/build/outputs/apk/release/app-release.apk Stacks.apk
+          gh release create "v$VERSION" Stacks.apk --title "Stacks $VERSION (quick look)" --notes "Not fully tested yet." --target "${{ github.sha }}" --prerelease
+
       # A real Portainer with two stacks, so the walkthrough tests the app against the real thing.
       - name: Start Portainer with test stacks
         if: ${{ !cancelled() && hashFiles('app/build/outputs/apk/debug/app-debug.apk') != '' }}
@@ -131,7 +146,7 @@ jobs:
           script: bash ci/emulator-test.sh
 
       # A release needs: the main branch, an APK signed in this run, a clean build, and PASS
-      # from both walkthroughs.
+      # from both walkthroughs. It is a normal release; a quick look of the same build becomes one.
       - name: Publish release
         if: success() && env.KEYSTORE_FILE != '' && github.ref == 'refs/heads/main'
         env:
@@ -146,7 +161,11 @@ jobs:
             fi
           done
           cp app/build/outputs/apk/release/app-release.apk Stacks.apk
-          gh release create "v$VERSION" Stacks.apk --title "Stacks $VERSION" --generate-notes --target "${{ github.sha }}" --prerelease
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release edit "v$VERSION" --title "Stacks $VERSION" --notes "All tests passed." --prerelease=false --latest
+          else
+            gh release create "v$VERSION" Stacks.apk --title "Stacks $VERSION" --generate-notes --target "${{ github.sha }}" --latest
+          fi
 
       - name: Collect output
         if: always()

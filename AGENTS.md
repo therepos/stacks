@@ -93,9 +93,11 @@ These apply in every therepos repo. This repo's own rules, outside this block, w
   `portainer/*.json` (what Portainer really answered), and `emulator/` and `emulator36/` with
   `verdict.txt`, `results.txt`, screenshots and screen dumps. Look at the screenshots, not only
   the verdict.
-- A push to `main` publishes pre-release `v0.1.<build number>` with `Stacks.apk` only when the APK was
+- A push to `main` publishes release `v0.1.<build number>` with `Stacks.apk` only when the APK was
   signed in that run and both walkthroughs print `PASS`. Put `[skip ci]` in the commit message when
   the app itself does not change.
+- Release means every test passed. Pre-release means a quick look, not fully tested: run `ci-build.yml` by hand
+  with `quick_look` on, only when the owner asks for one. On `main` it turns into a release once the tests pass.
 - The build number is the workflow's run number plus 22, set at the top of `ci-build.yml`. Renaming that file
   restarts GitHub's count, so raise the 22 to the last build number, or phones will refuse the update.
 - Signing key: repo secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` (the alias is read from the
@@ -147,7 +149,7 @@ These apply in every therepos repo. This repo's own rules, outside this block, w
 - Not built: editing variables of a running stack, alerts (phases 2 and 3 in the mocks).
 - Both walkthroughs pass (80 checks each, Portainer CE 2.45.6). Checked only in the emulator, never on
   the owner's phone or his Portainer.
-- Latest release: `v0.1.18` (29 Dec 2026), the first with Deploy.
+- Latest release: `v0.1.25` (31 Dec 2026), the first with the white icon. `v0.1.18` was the first with Deploy.
 - First release: `v0.1.13`, signed with the Stacks key (its own, not the Cues one; SHA-256 starts `F0:88:A5:3A`).
   `io.github.therepos.stacks` is registered with that key in the owner's Android Developer Console (in review on
   28 Dec 2026). The owner has yet to install it on his phone and try it against his Portainer.
