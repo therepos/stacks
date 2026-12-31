@@ -1,25 +1,39 @@
-# Stacks
+## Usage
 
-Portainer, made for the phone. An Android app for the everyday jobs: see your stacks and
-containers, restart, redeploy, read logs, and spot what needs attention.
+An Android app for running Portainer from a phone: stacks, containers, restart, redeploy, logs and what needs attention.
 
-**Early: not ready for general use.** It is being built in phases and proven on one server first.
+## Structure
 
-- Signs in with your own Portainer address and login. No extra server to host.
-- Your password is never stored. Portainer gives the app its own key, kept encrypted on the phone,
-  and sign out removes that key from Portainer again.
-- Talks only to your Portainer, and to GitHub if you add a repo of compose files. No ads, no
-  analytics, no other servers.
-- Updates Portainer itself from Settings: its data is copied first, and the old version comes back if the
-  new one does not start.
-- Deploys from that repo: `app-compose.yml` is listed, and `app.env` next to it fills in the variables.
+```
+stacks
+├── .github
+│   └── workflows
+├── app
+├── ci
+│   └── fixtures
+├── AGENTS.md
+└── PRIVACY.md
+```
 
-Stacks is not made by, endorsed by or connected with Portainer.
+- **workflows** - every change is built and walked through on Android 14 and 16 against a real Portainer; `main` publishes a pre-release when both pass.
+- **app** - the app itself.
+- **ci** - starts the test Portainer, walks the app through it and gives the pass or fail.
+- **fixtures** - the compose files the tests deploy.
+- **PRIVACY.md** - what is kept on the phone and what is never kept.
 
-## Phases
+## App
 
-1. Sign in, stacks, containers, attention, restart, redeploy, logs. *(done)*
-2. New deployments from a compose repository *(done)*, editing variables of a running stack.
-3. Alerts when something stops.
+- **Early** - not ready for general use: it is being proven on one server first.
+- **Sign in** - with the Portainer address and login already in use. No extra server to host.
+- **Password** - never stored. Portainer gives the app its own key, kept encrypted on the phone; sign out removes it from Portainer too.
+- **Uninstall** - sign out first, or delete the key "Stacks on <phone>" in Portainer under My account, Access tokens.
+- **Network** - talks only to that Portainer, and to GitHub once a repo of compose files is added. No ads, no analytics.
+- **Update Portainer** - from Settings: its data is copied first, and the old version comes back if the new one does not start.
+- **Compose repo** - lists every `<app>-compose.yml`; the `<app>.env` beside it fills in the variables.
+- **Results** - each build's screenshots and test results are on the `ci-build-output` branch.
+- **Portainer** - Stacks is not made by, endorsed by or connected with Portainer.
 
-by therepos
+## References
+
+- [Releases](https://github.com/therepos/stacks/releases)
+- [Privacy policy](PRIVACY.md)
